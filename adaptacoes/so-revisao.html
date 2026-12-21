@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sistemas Operacionais — revisão visual (DUA e Libras)</title>
+<meta name="description" content="Página interativa de revisão de Sistemas Operacionais em 6 aulas, adaptada com recursos visuais, animações passo a passo, analogias, jogos, glossário e peças 3D (DUA e Libras).">
+<style>/* Revisão visual de Sistemas Operacionais — estilo */
+:root{--bg:#FFFFFF;--ink:#14213D;--soft:#EEF2F7;--line:#14213D;--card:#FFFFFF;
+--blue:#1D4ED8;--orange:#C2410C;--green:#166534;--yellow:#FDE047;
+--tb:#DBEAFE;--to:#FFEDD5;--tg:#DCFCE7;--ty:#FEF9C3;--tr:#FEE2E2;--tp:#EDE9FE;
+--accent:#1D4ED8;--accent-ink:#FFFFFF;--bad:#B91C1C;--ok:#166534;--fs:18px}
+[data-theme=alto]{--bg:#000;--ink:#FFFFFF;--soft:#141414;--line:#FFFFFF;--card:#000;
+--blue:#8DB8FF;--orange:#FFA66B;--green:#7CE69A;--yellow:#FFE600;
+--tb:#0B2A66;--to:#5A2400;--tg:#0B4A1E;--ty:#4D4400;--tr:#6B0F0F;--tp:#3A1F7A;
+--accent:#FFE600;--accent-ink:#000;--bad:#FF9A9A;--ok:#7CE69A}
+*{box-sizing:border-box}
+html{font-size:var(--fs);scroll-behavior:smooth}
+body{margin:0;font-family:Verdana,Geneva,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;letter-spacing:.01em}
+a{color:var(--blue);font-weight:bold}
+h1,h2,h3{line-height:1.3;margin:.6em 0 .4em}
+h1{font-size:1.7rem}h2{font-size:1.45rem}h3{font-size:1.15rem}
+p,li{max-width:62ch}
+.small{font-size:.82rem}
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:3px solid var(--line);padding:8px 14px}
+.top .row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{font-weight:bold;font-size:1rem}
+.brand a{font-size:.8rem;margin-right:10px}
+.tools{display:flex;gap:6px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scroll-snap-type:x proximity}
+nav a{flex:0 0 auto;scroll-snap-align:start;text-decoration:none;color:var(--ink);border:3px solid var(--line);border-radius:10px;padding:6px 12px;font-size:.85rem;background:var(--card)}
+nav a[aria-current=page]{background:var(--accent);color:var(--accent-ink)}
+main{max-width:980px;margin:0 auto;padding:12px 16px 80px}
+section.page{display:none}section.page.on{display:block}
+.card{border:3px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0;background:var(--card)}
+.card>h3:first-child{margin-top:0}
+.hero{background:var(--tb)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.btn{font:inherit;font-size:.85rem;border:3px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:10px;cursor:pointer;min-height:44px}
+.btn.pri{background:var(--accent);color:var(--accent-ink)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px solid var(--orange);outline-offset:2px}
+.btn[aria-selected=true]{background:var(--accent);color:var(--accent-ink)}
+.btn[disabled]{opacity:.55;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.8rem;border:3px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--ty);color:var(--ink);cursor:pointer}
+.aulacard{display:block;text-decoration:none;color:var(--ink);border:3px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}
+.aulacard .em{font-size:2rem}
+.aulacard.vis{background:var(--tg)}
+.ideia{font-size:1.1rem;background:var(--ty);border:3px solid var(--line);border-radius:14px;padding:12px 16px}
+/* stepper */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.scene{border:3px dashed var(--line);border-radius:12px;padding:8px;background:var(--soft);overflow:hidden}
+.cap{font-size:1.05rem;min-height:3.4em;margin:10px 0 6px;padding:8px 12px;border-left:8px solid var(--accent);background:var(--soft)}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap}
+.prog{height:10px;border:2px solid var(--line);border-radius:6px;margin:10px 0;overflow:hidden}
+.prog span{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.slist{padding-left:1.4rem;font-size:.85rem}
+.slist li{padding:3px 6px;border-radius:6px;cursor:pointer}
+.slist li.now{background:var(--accent);color:var(--accent-ink);font-weight:bold}
+[data-s]{opacity:0;transition:opacity .4s}
+[data-s].on{opacity:1}
+[data-m]{transition:transform .9s ease-in-out}
+.blink.on{animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* svg */
+svg.sc{width:100%;height:auto;max-height:360px;display:block}
+svg.sc text{font-family:Verdana,Geneva,sans-serif;font-size:16px;fill:var(--ink)}
+svg.sc .b{stroke:var(--line);stroke-width:3;fill:var(--card)}
+svg.sc .t-blue{fill:var(--tb)}svg.sc .t-orange{fill:var(--to)}svg.sc .t-green{fill:var(--tg)}svg.sc .t-yellow{fill:var(--ty)}svg.sc .t-red{fill:var(--tr)}svg.sc .t-purple{fill:var(--tp)}
+svg.sc .tok{fill:var(--yellow);stroke:var(--line);stroke-width:3}
+svg.sc text.tok-t{fill:#14213D}
+svg.sc .ln{stroke:var(--line);stroke-width:3;fill:none}
+svg.sc .ln.dash{stroke-dasharray:9 6}
+svg.sc .cell{fill:var(--card);stroke:var(--line);stroke-width:2}
+svg.sc .cell.hl{fill:var(--yellow)}
+svg.sc .down{fill:var(--tr);stroke:var(--bad);stroke-width:4}
+svg.sc text.big{font-size:19px;font-weight:bold}
+/* gantt */
+.gantt{overflow-x:auto;padding-bottom:4px}
+.gtime,.grow{display:grid;grid-template-columns:96px 1fr;gap:6px;align-items:center;margin:4px 0;min-width:560px}
+.glab{font-size:.75rem;font-weight:bold}
+.gcells,.gtl{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px}
+.gtl span{font-size:.65rem;text-align:center}
+.g{height:34px;display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:bold;border:2px solid var(--line);border-radius:6px;color:var(--ink);transition:opacity .3s}
+.g.hid{opacity:0}
+.g-c,.g-u{background:var(--tb)}
+.g-e{background:repeating-linear-gradient(45deg,var(--ty),var(--ty) 5px,var(--yellow) 5px,var(--yellow) 10px)}
+.g-f{background:var(--soft);border-style:dotted}
+.g-x{background:var(--card);border-style:dashed}
+.g-w{background:repeating-linear-gradient(45deg,var(--tr),var(--tr) 5px,transparent 5px,transparent 10px)}
+.g-p{background:var(--tp);border-style:dotted}
+.g-i{background:var(--to)}
+.g-n{border-color:transparent}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:.72rem;margin:6px 0}
+.legend .g{display:inline-flex;width:54px;height:24px}
+.gmet{font-weight:bold;font-size:.95rem}
+/* flow html scene */
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:8px}
+.fi{border:3px solid var(--line);border-radius:12px;padding:8px 10px;text-align:center;background:var(--card);min-width:112px}
+.fi span{font-size:1.8rem;display:block}.fi small{display:block;font-size:.72rem}
+.fa{font-size:1.5rem}
+.layers .ly{border:3px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0;background:var(--card);font-size:.85rem}
+.layers .ly.hl{background:var(--yellow);color:#14213D;font-weight:bold}
+.brace{font-size:.78rem;font-weight:bold;margin:8px 0 0}
+/* games */
+.mcols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mi{text-align:left}
+.mi.sel{background:var(--yellow);color:#14213D}
+.mi.done{background:var(--tg);border-style:double}
+.mi.wrong{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{min-height:2.2em;font-weight:bold}
+.olist{padding-left:1.4rem}
+/* tables, panels */
+table.map{border-collapse:collapse;width:100%;font-size:.85rem}
+table.map th,table.map td{border:3px solid var(--line);padding:6px 10px;text-align:left}
+table.map th{background:var(--tb)}
+.meter{letter-spacing:.2em;font-size:1.1rem}
+.panel{background:var(--soft);border:3px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:10px}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:6px}
+.pyr .btn{width:var(--w)}
+.ram{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:420px}
+.ramc{border:3px solid var(--line);border-radius:8px;text-align:center;padding:4px;font-size:.8rem;background:var(--card)}
+.ramc.hl{background:var(--yellow);color:#14213D;font-weight:bold}
+.ramc b{display:block;font-size:.7rem}
+.term{background:#0b1020;color:#e5f0ff;font-family:Consolas,"Courier New",monospace;font-size:.85rem;padding:12px;border-radius:10px;min-height:5em;white-space:pre-wrap}
+label{display:block;margin:8px 0;font-size:.85rem}
+input[type=text],input[type=url],input[type=search],textarea,select{font:inherit;font-size:.85rem;width:100%;border:3px solid var(--line);border-radius:8px;padding:8px;background:var(--card);color:var(--ink)}
+input[type=checkbox]{width:22px;height:22px;vertical-align:middle;margin-right:8px}
+details.libras{border:3px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--tp);margin:10px 0}
+details.libras summary{cursor:pointer;font-weight:bold}
+video{width:100%;max-height:340px;border-radius:10px;background:#000}
+/* glossary */
+.gl{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.gcard{border:3px solid var(--line);border-radius:12px;background:var(--card)}
+.gcard.open{grid-column:1/-1}
+.gh{font:inherit;width:100%;display:flex;gap:10px;align-items:center;text-align:left;background:none;border:0;color:var(--ink);padding:10px 12px;cursor:pointer;min-height:56px}
+.ge{font-size:1.8rem}.gt{font-weight:bold;flex:1}.ga{font-size:.7rem;border:2px solid var(--line);border-radius:8px;padding:0 6px}
+.gb{padding:0 14px 12px}
+.gcard.known{background:var(--tg)}
+.stats{font-weight:bold}
+@media (max-width:560px){.mcols{grid-template-columns:1fr}html{font-size:17px}}
+.fi.cur{background:var(--yellow);color:#14213D}
+.grow.hid{opacity:0}
+.g{transition:opacity .3s}
+.tl{display:flex;gap:8px;flex-wrap:wrap}
+.tl .btn{flex:1 1 120px;text-align:center}
+.tl .btn span{display:block;font-size:1.6rem}
+.tree{font-size:.9rem;line-height:2}
+.tree .l1{padding-left:1.4rem}.tree .l2{padding-left:2.8rem}
+.ext{border-radius:6px;padding:0 6px;font-weight:bold;border:2px solid var(--line);background:var(--ty);color:var(--ink);font:inherit;font-size:.8rem;cursor:pointer}
+.arq svg{max-height:240px}
+.sr{position:absolute;left:-9999px}
+svg.sc .t-card{fill:var(--card)}
+.scene{overflow-x:auto}
+svg.sc{min-width:640px}
+svg.sc text{font-size:17px}
+.ctrl .btn{flex:1 1 auto}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" id="defs"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs></svg>
+<header class="top">
+ <div class="row"><div class="brand"><a href="../adaptacoes.html">← Site N.A.R.A.</a>🖥️ Sistemas Operacionais · revisão visual</div>
+ <div class="tools"><button class="btn" id="fm" aria-label="Diminuir letra">A−</button><button class="btn" id="fp" aria-label="Aumentar letra">A+</button><button class="btn" id="th" aria-pressed="false">Alto contraste</button></div></div>
+ <nav id="nav" aria-label="Seções"></nav>
+</header>
+<main id="main"></main>
+<div vw class="enabled"><div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div></div>
+<div id="vwfail" hidden role="status" style="position:fixed;left:8px;right:8px;bottom:8px;z-index:50;background:var(--yellow);color:#14213D;border:3px solid #14213D;border-radius:12px;padding:10px 14px;font-size:.85rem"><b>🤟 O avatar de Libras (VLibras) não carregou.</b> Ele depende do servidor do governo federal. Confira a internet ou use o VLibras em <a href="https://vlibras.gov.br" target="_blank" rel="noopener">vlibras.gov.br</a>. <button class="btn" onclick="this.parentNode.hidden=true">Fechar</button></div>
+<script>(function(){function fail(){var f=document.getElementById('vwfail');if(f)f.hidden=false}
+var s=document.createElement('script');s.src='https://vlibras.gov.br/app/vlibras-plugin.js';
+s.onload=function(){try{new window.VLibras.Widget('https://vlibras.gov.br/app')}catch(e){fail()}};s.onerror=fail;document.body.appendChild(s);
+setTimeout(function(){if(!window.VLibras)fail()},8000)})();</script>
+<script>// Conteúdo: glossário e dados das 6 aulas. Base: caderno "Sistemas Operacionais" (Coutinho, IFES / e-Tec Brasil, 2010).
+// Frases curtas, voz ativa, uma ideia por frase (português escrito como segunda língua).
+window.GLOSSARIO = [
+ {id:'so',t:'Sistema operacional (SO)',a:1,e:'🎛️',d:'Programa que cuida do computador. Fica entre o usuário e o hardware.',x:'Windows, Linux, Android.',n:'O garçom do restaurante: leva o pedido do cliente até a cozinha.'},
+ {id:'hardware',t:'Hardware',a:1,e:'🔧',d:'Parte física do computador. Dá para tocar.',x:'Tela, teclado, disco, processador.',n:'A cozinha, com fogão e panelas.'},
+ {id:'software',t:'Software',a:1,e:'💾',d:'Programas. Conjunto de instruções. Não dá para tocar.',x:'Navegador, jogo, editor de texto.',n:'A receita.'},
+ {id:'aplicativo',t:'Aplicativo',a:1,e:'📱',d:'Programa que o usuário usa no dia a dia.',x:'Navegador, planilha, jogo.',n:'O cliente que faz o pedido.'},
+ {id:'utilitario',t:'Utilitário',a:3,e:'🧰',d:'Programa de apoio ao sistema. Faz tarefas específicas.',x:'Compilador, linker, depurador.',n:'Ferramentas da cozinha: faca, escorredor.'},
+ {id:'maquina-virtual',t:'Máquina virtual',a:1,e:'🪞',d:'Visão simples do computador. Esconde os detalhes do hardware.',x:'O usuário vê só o SO, como se o hardware não existisse.',n:'O cliente não vê a cozinha. Só vê o garçom.'},
+ {id:'camada',t:'Camada (nível)',a:1,e:'🥞',d:'Parte de um sistema empilhado. Cada camada usa a de baixo.',x:'Hardware, SO, utilitários, aplicativos.',n:'Andares de um prédio.'},
+ {id:'kernel',t:'Kernel (núcleo)',a:4,e:'🧠',d:'Coração do SO. Cuida de processos, memória, arquivos e entrada e saída.',x:'O Linux é um kernel.',n:'A gerência do restaurante.'},
+ {id:'programa',t:'Programa',a:6,e:'📄',d:'Instruções guardadas no disco. Está parado.',x:'Um arquivo .exe fechado.',n:'A receita no papel.'},
+ {id:'processo',t:'Processo',a:6,e:'⚙️',d:'Programa em execução. Tem recursos e um contador de instruções.',x:'Duas janelas do mesmo programa são dois processos.',n:'Alguém cozinhando a receita.'},
+ {id:'multiprogramacao',t:'Multiprogramação',a:2,e:'🔀',d:'Vários programas na memória. Quando um espera, outro usa a CPU.',x:'Ouvir música e editar texto.',n:'Um cozinheiro mexe outra panela enquanto a água ferve.'},
+ {id:'timesharing',t:'Tempo compartilhado (time-sharing)',a:2,e:'⏱️',d:'A CPU dá pequenos turnos para cada usuário. Parece que o computador é só seu.',x:'Vários usuários no mesmo computador.',n:'Um professor atende vários alunos, um minuto cada.'},
+ {id:'batch',t:'Processamento em lote (batch)',a:2,e:'📦',d:'Um grupo de tarefas entra de uma vez. O usuário não conversa com o computador.',x:'Cartões perfurados; backup automático.',n:'Lavar uma pilha de roupa de uma vez.'},
+ {id:'spooling',t:'Spooling',a:2,e:'🖨️',d:'Fila de tarefas guardada no disco.',x:'Fila de impressão.',n:'Fila do banco com senha.'},
+ {id:'escalonamento',t:'Escalonamento',a:4,e:'📋',d:'O SO escolhe qual tarefa vai usar a CPU agora.',x:'Escolher entre 5 programas prontos.',n:'O organizador da fila.'},
+ {id:'multiprocessamento',t:'Multiprocessamento',a:2,e:'👥',d:'Duas ou mais CPUs trabalhando juntas.',x:'Computador com vários núcleos.',n:'Vários cozinheiros na mesma cozinha.'},
+ {id:'cpu',t:'CPU (processador)',a:3,e:'🧮',d:'Executa os programas. Tem unidade de controle (UC) e unidade lógica e aritmética (ULA).',x:'Faz somas, compara valores.',n:'O cozinheiro.'},
+ {id:'clock',t:'Clock',a:3,e:'⏲️',d:'Relógio que dá o ritmo da CPU. Gera pulsos elétricos.',x:'3 GHz = 3 bilhões de pulsos por segundo.',n:'O metrônomo.'},
+ {id:'registrador',t:'Registrador',a:3,e:'📝',d:'Memória minúscula dentro da CPU. É a mais rápida.',x:'Guarda o endereço da próxima instrução.',n:'O papel de anotação na mão do cozinheiro.'},
+ {id:'cache',t:'Memória cache',a:3,e:'⚡',d:'Memória rápida perto da CPU. Guarda dados usados com frequência.',x:'Níveis L1 e L2.',n:'A bancada com os temperos mais usados.'},
+ {id:'ram',t:'Memória principal (RAM)',a:3,e:'🧩',d:'Guarda os programas que estão rodando. Perde tudo quando desliga.',x:'8 GB de RAM.',n:'A mesa de trabalho.'},
+ {id:'rom',t:'ROM e firmware',a:3,e:'🔒',d:'Memória que não apaga. Guarda o programa de ligar o computador (BIOS).',x:'BIOS, POST, Setup.',n:'O manual fixado na parede.'},
+ {id:'secundaria',t:'Memória secundária',a:3,e:'🗄️',d:'Guarda dados por muito tempo. É lenta, mas grande e barata.',x:'HD, pendrive, DVD.',n:'A despensa.'},
+ {id:'barramento',t:'Barramento',a:3,e:'🛣️',d:'Caminho de fios. Leva dados, endereços ou sinais de controle.',x:'Três tipos: dados, endereços e controle.',n:'Ruas entre a CPU e a memória.'},
+ {id:'pipelining',t:'Pipelining',a:3,e:'🏭',d:'Divide a tarefa em etapas. Uma instrução executa enquanto outra é buscada.',x:'Linha de montagem de carros.',n:'Motor de quatro tempos.'},
+ {id:'compilador',t:'Compilador',a:3,e:'🏭',d:'Traduz o código-fonte para código de máquina. Gera o módulo objeto.',x:'Compilar um programa em C.',n:'Livro traduzido de uma vez.'},
+ {id:'interpretador',t:'Interpretador',a:3,e:'🗣️',d:'Traduz e executa cada instrução na hora. Não gera arquivo executável.',x:'Perl, Basic.',n:'Intérprete simultâneo: traduz enquanto fala.'},
+ {id:'linker',t:'Linker (ligador)',a:3,e:'🔗',d:'Junta módulos objeto e gera um programa executável.',x:'Junta o seu código e as bibliotecas.',n:'Montar as peças do móvel.'},
+ {id:'loader',t:'Loader (carregador)',a:3,e:'🚚',d:'Coloca o programa na memória principal para executar.',x:'Carrega o .exe na RAM.',n:'O entregador que leva a receita à mesa.'},
+ {id:'depurador',t:'Depurador (debugger)',a:3,e:'🔍',d:'Acompanha o programa passo a passo. Ajuda a achar erros. Não corrige.',x:'Botão Debug da IDE.',n:'Câmera lenta de um lance de jogo.'},
+ {id:'shell',t:'Shell (interpretador de comandos)',a:5,e:'💬',d:'Recebe seus comandos e pede ao SO para executar. Clicar com o mouse também é um comando.',x:'Terminal do Linux, prompt do Windows.',n:'O balcão de pedidos.'},
+ {id:'interrupcao',t:'Interrupção',a:4,e:'🚨',d:'Aviso que para o programa por um instante. A CPU trata o aviso e depois volta.',x:'O disco avisa: terminei a leitura.',n:'Alguém avisa na porta. Você põe um marcador no livro e atende.'},
+ {id:'mascaravel',t:'Interrupção mascarável',a:4,e:'🙈',d:'Interrupção que pode ser desligada por um tempo. A não mascarável não pode.',x:'Mascarável: teclado. Não mascarável: botão reset.',n:'Modo "não perturbe" que não vale para incêndio.'},
+ {id:'es',t:'Entrada e saída (E/S)',a:4,e:'🔌',d:'Troca de dados com o mundo de fora do computador.',x:'Teclado, tela, impressora.',n:'A porta do restaurante.'},
+ {id:'controlador',t:'Controlador (interface)',a:4,e:'🎚️',d:'Peça que cuida de um dispositivo. A CPU não precisa conhecer os detalhes dele.',x:'Controlador de disco.',n:'O auxiliar que cuida da geladeira.'},
+ {id:'dma',t:'DMA (acesso direto à memória)',a:4,e:'📬',d:'O controlador copia blocos de dados direto para a memória. A CPU só é avisada no fim.',x:'Placa de vídeo e HD.',n:'O entregador deixa tudo na portaria e avisa uma vez.'},
+ {id:'buffer',t:'Buffer',a:4,e:'🧺',d:'Área da memória usada para transferir dados de entrada e saída.',x:'Espaço usado pelo DMA.',n:'A bandeja de entrega.'},
+ {id:'syscall',t:'System call (chamada ao sistema)',a:5,e:'🛎️',d:'Pedido do programa ao SO. Muda a CPU para o modo kernel.',x:'Abrir arquivo, ler dado.',n:'Tocar a campainha do guichê.'},
+ {id:'modos',t:'Modo usuário e modo kernel',a:5,e:'🔑',d:'Modo usuário: só instruções seguras. Modo kernel: todas as instruções.',x:'O SO liga no modo kernel.',n:'Cozinha aberta ao público ou só à equipe.'},
+ {id:'privilegiada',t:'Instrução privilegiada',a:5,e:'🚫',d:'Instrução perigosa para o sistema. Só o SO pode executar.',x:'Operações de entrada e saída.',n:'Mexer no gás.'},
+ {id:'monolitica',t:'Arquitetura monolítica',a:5,e:'🧱',d:'Um bloco só. As rotinas do núcleo se chamam livremente.',x:'Um grande programa executável.',n:'Uma casa sem paredes internas.'},
+ {id:'camadas-arq',t:'Arquitetura em camadas',a:5,e:'🥞',d:'O SO em camadas. Cada uma usa só a de baixo. É modular, mas mais lenta.',x:'MS-DOS (com pouca segurança).',n:'Prédio com andares.'},
+ {id:'microkernel',t:'Microkernel',a:5,e:'🔬',d:'Núcleo mínimo. Os serviços rodam como processos de usuário e trocam mensagens.',x:'Windows NT (ideia cliente-servidor).',n:'Uma central pequena e vários balcões independentes.'},
+ {id:'deadlock',t:'Deadlock (impasse)',a:6,e:'⛔',d:'Dois ou mais processos ficam bloqueados. Cada um espera o recurso do outro.',x:'P1 tem a impressora e quer o disco. P2 tem o disco e quer a impressora.',n:'Dois carros num corredor estreito. Nenhum recua.'},
+ {id:'swap',t:'Memória virtual e swap',a:6,e:'🔄',d:'O disco ajuda a memória. Processos ociosos saem da RAM para o disco (swap out) e voltam depois (swap in).',x:'Abrir muitos programas e o computador ficar lento.',n:'Guardar papéis da mesa na estante.'},
+ {id:'arquivo',t:'Arquivo',a:6,e:'📁',d:'Conjunto de informações relacionadas. Tem nome e extensão.',x:'foto.gif, texto.txt.',n:'Uma ficha de papel.'},
+ {id:'diretorio',t:'Diretório (pasta)',a:6,e:'🗂️',d:'Organiza os arquivos. Pode ter outros diretórios dentro.',x:'Pasta Documentos.',n:'A gaveta do arquivo.'},
+ {id:'extensao',t:'Extensão',a:6,e:'🏷️',d:'Parte final do nome. Mostra o tipo do arquivo.',x:'.exe, .zip, .txt, .c',n:'Etiqueta colorida na ficha.'},
+ {id:'driver',t:'Driver de dispositivo',a:6,e:'🔧',d:'Programa que ensina o SO a falar com um dispositivo específico.',x:'Driver da impressora.',n:'Adaptador de tomada.'}
+];
+
+window.AULAS = [
+ {n:1,titulo:'Visão geral de Sistemas Operacionais',e:'🎛️',
+  ideia:'O SO fica entre você e o hardware. Ele protege a máquina do usuário e protege o usuário da máquina.',
+  chaves:['so','hardware','software','aplicativo','maquina-virtual','camada'],
+  analogia:{titulo:'O restaurante',linhas:[['🧑 Cliente','Aplicativo ou usuário'],['🛎️ Garçom','Sistema operacional'],['🍳 Cozinha','Hardware'],['📝 Pedido','Pedido do programa ao SO']],
+   nota:'O cliente nunca entra na cozinha. Se pedir algo perigoso, o garçom recusa.'},
+  peca:{titulo:'Torre de camadas',material:'4 placas quadradas de 70 × 70 mm, com 6 mm de espessura, com pinos e furos para encaixar. Nome e ícone em alto-relevo em cada placa. Uma ficha redonda para ser o "pedido".',
+   como:['Monte a torre: hardware embaixo, aplicativo em cima.','Desça a ficha do aplicativo até o hardware, passando pelo SO.','Tente passar a ficha por fora do SO. Mostre o que acontece no DOS.'],alt:'Sem impressora: 4 caixas de papelão empilhadas ou 4 copos de cores diferentes.'}},
+ {n:2,titulo:'Histórico e classificação',e:'🕰️',
+  ideia:'O hardware evoluiu e o SO evoluiu junto. Cada fase trouxe uma ideia nova: lote, multiprogramação, tempo compartilhado, redes.',
+  chaves:['multiprogramacao','timesharing','batch','spooling','multiprocessamento'],
+  analogia:{titulo:'O caixa do mercado',linhas:[['🛒 Um caixa, uma pessoa por vez','Monotarefa: um programa por vez'],['🛒🛒🛒 Fila que anda enquanto um cliente procura a carteira','Multiprogramação: outro programa usa a CPU'],['⏱️ Cada cliente tem 1 minuto','Tempo compartilhado'],['🏪 Vários caixas abertos','Vários processadores']],
+   nota:'No caixa único, o caixa fica parado enquanto o cliente procura a carteira. Isso é a CPU ociosa.'},
+  peca:{titulo:'Linha do tempo em blocos',material:'5 blocos de 60 × 60 mm, numerados de 1 a 5, com um ícone em alto-relevo (válvula, transistor, chip, computador, rede). 3 fichas coloridas A, B e C para representar tarefas.',
+   como:['Embaralhe os blocos e peça para ordenar.','Use as fichas A, B e C para encenar um caixa só e depois vários caixas.','Conte quantas vezes a CPU ficou parada.'],alt:'Sem impressora: cartões de papel plastificado ou tampinhas coloridas.'}},
+ {n:3,titulo:'Elementos de hardware e software (parte I)',e:'🧩',
+  ideia:'O computador tem CPU, memória e dispositivos de entrada e saída, ligados por barramentos. Utilitários transformam o código-fonte em programa que roda.',
+  chaves:['cpu','clock','registrador','cache','ram','rom','secundaria','barramento','pipelining','compilador','interpretador','linker','loader','depurador','utilitario'],
+  analogia:{titulo:'A cozinha',linhas:[['🧑‍🍳 Cozinheiro','CPU'],['📝 Anotação na mão','Registrador'],['🧂 Bancada com temperos','Cache'],['🍽️ Mesa de trabalho','Memória principal (RAM)'],['🥫 Despensa','Memória secundária (HD)'],['🛣️ Ruas entre as áreas','Barramentos']],
+   nota:'Quanto mais perto do cozinheiro, mais rápido o acesso e menor o espaço.'},
+  peca:{titulo:'Pirâmide da memória e 3 trilhos',material:'4 degraus empilháveis: a altura mostra a velocidade e a largura mostra a capacidade. Um "prédio" com 16 caixinhas numeradas (RAM). 3 trilhos de formas diferentes (quadrado, losango e círculo) para os barramentos.',
+   como:['Monte a pirâmide e compare o tamanho dos degraus.','Peça: "Qual é a caixinha 9?" Mostre o endereço.','Faça a ficha quadrada, a losango e a redonda correrem pelos trilhos.'],alt:'Sem impressora: caixa de ovos numerada de 1 a 12 e fitas de três cores.'}},
+ {n:4,titulo:'Elementos de hardware e software (parte II)',e:'🚨',
+  ideia:'A interrupção é um aviso que para o programa por um instante. Ela torna possível a multiprogramação e a entrada e saída eficiente.',
+  chaves:['shell','interrupcao','mascaravel','es','controlador','dma','buffer','kernel','escalonamento','batch'],
+  analogia:{titulo:'O forno e o timer',linhas:[['👀 Ficar olhando o forno','E/S programada: a CPU espera parada'],['🔁 Abrir o forno de vez em quando','Polling: pergunta várias vezes'],['⏲️ Timer avisa (luz e vibração)','Interrupção: o controlador avisa'],['🚚 Entregador deixa tudo na portaria','DMA: um só aviso no fim']],
+   nota:'Para a revisão com a estudante surda, o aviso do timer é por luz ou vibração. Nunca por som.'},
+  peca:{titulo:'Luz de aviso e marcador de página',material:'Uma lanterna ou LED que acende (a interrupção). Um marcador de página impresso, de 25 × 70 mm, com a palavra "REGISTRADORES". Uma bandeja pequena (buffer).',
+   como:['Leia um texto curto. Quando a luz acender, coloque o marcador e atenda.','Depois tire o marcador e continue de onde parou.','Repita com os 4 modos do forno.'],alt:'Sem impressora: marcador de papel e lanterna do celular.'}},
+ {n:5,titulo:'Arquitetura do Sistema Operacional',e:'🔑',
+  ideia:'O processador tem dois modos: usuário e kernel. Programas pedem serviços ao SO por system calls. O núcleo pode ser monolítico, em camadas ou microkernel.',
+  chaves:['modos','privilegiada','syscall','monolitica','camadas-arq','microkernel','shell','kernel'],
+  analogia:{titulo:'A porta com cartão',linhas:[['🚪 Salão aberto ao público','Modo usuário'],['🔑 Cozinha só para a equipe','Modo kernel'],['🛎️ Campainha do guichê','System call'],['🚫 Entrar sem cartão','Instrução privilegiada: erro de proteção']],
+   nota:'Quando o programa precisa de algo da cozinha, ele pede no guichê. A equipe faz o serviço e devolve.'},
+  peca:{titulo:'Porta com cartão e 3 quebra-cabeças',material:'Uma mini porta de 90 × 60 mm com uma ranhura e um cartão fino de 40 × 25 mm. Três quebra-cabeças pequenos: bloco único, torre de camadas e centro com satélites (microkernel).',
+   como:['O programa tenta abrir a porta sem o cartão: erro de proteção.','Ele toca a campainha (system call) e o SO abre com o cartão.','Monte as três arquiteturas e retire uma peça de cada para ver o que cai.'],alt:'Sem impressora: caixa de sapato com uma abertura e um cartão de papel.'}},
+ {n:6,titulo:'Gerência de processos, memória e arquivos',e:'🗂️',
+  ideia:'O SO gerencia processos, memória principal, arquivos e dispositivos. Um processo é um programa em execução.',
+  chaves:['programa','processo','deadlock','swap','arquivo','diretorio','extensao','driver','ram'],
+  analogia:{titulo:'Receita e cozinha',linhas:[['📄 Receita no papel','Programa'],['🍳 Cozinhar a receita','Processo'],['🍳🍳 Duas pessoas, mesma receita','Dois processos do mesmo programa'],['🧺 Mesa cheia e estante','RAM e disco (swap)'],['🔌 Adaptador de tomada','Driver']],
+   nota:'Uma receita parada não faz nada. Só vira comida quando alguém cozinha.'},
+  peca:{titulo:'Corredor do impasse e adaptadores',material:'Dois carrinhos pequenos e um corredor de 40 mm de largura (só passa um). Duas "vagas" numeradas (R1 e R2). 3 adaptadores de tomada com formatos diferentes (drivers). Gavetas numeradas (diretórios).',
+   como:['Posicione os carrinhos frente a frente: ninguém passa (deadlock).','Troque a ordem das vagas e veja o impasse sumir.','Use os adaptadores para ligar o mesmo "plug" a dispositivos diferentes.'],alt:'Sem impressora: dois carrinhos de brinquedo e fita adesiva no chão.'}}
+];
+</script>
+<script>(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const timers=[];
+function clearTimers(){while(timers.length)clearInterval(timers.pop())}
+function shuffle(a,keep){let b;do{b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}}while(b.length>1&&b.every((x,i)=>x===a[i]));return b}
+
+/* ---------- helpers SVG ---------- */
+function B(x,y,w,h,c,txt,ex=''){const L=txt.split('|'),lh=19,y0=y+h/2-(L.length-1)*lh/2+6;
+ return `<g ${ex}><rect class="b t-${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="12"/>${L.map((t,i)=>`<text x="${x+w/2}" y="${y0+i*lh}" text-anchor="middle">${t}</text>`).join('')}</g>`}
+function Ln(x1,y1,x2,y2,ex='',dash){return `<line class="ln${dash?' dash':''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#ah)" ${ex}/>`}
+function Tx(x,y,t,ex='',cls='',an='middle'){return `<text x="${x}" y="${y}" text-anchor="${an}" class="${cls}" ${ex}>${t}</text>`}
+function Tok(x,y,t,ex=''){return `<g ${ex}><circle class="tok" cx="${x}" cy="${y}" r="27"/><text class="tok-t" x="${x}" y="${y+5}" text-anchor="middle" style="font-size:13px;font-weight:bold">${t}</text></g>`}
+const SV=(label,inner,h=300)=>`<svg class="sc" viewBox="0 0 720 ${h}" role="img" aria-label="${label}"><title>${label}</title>${inner}</svg>`;
+
+/* ---------- stepper ---------- */
+function stepper(host,a){
+ host.innerHTML=`<h3>${a.title}</h3><div class="scene">${a.scene}</div><div class="cap" aria-live="polite"></div><div class="prog"><span></span></div><div class="ctrl"><button class="btn" data-a="prev">◀ Anterior</button><button class="btn pri" data-a="next">Próximo ▶</button><button class="btn" data-a="play">▶ Reproduzir</button><button class="btn" data-a="reset">↺ Recomeçar</button></div><details style="margin-top:8px"><summary>Ver todos os passos em lista</summary><ol class="slist" start="0">${a.steps.map((s,i)=>`<li data-i="${i}">${s}</li>`).join('')}</ol></details>`;
+ let i=0,tm=null;const N=a.steps.length-1;
+ $$('[data-t]',host).forEach(e=>e.setAttribute('data-m',''));
+ function render(){
+  $('.cap',host).textContent=(i>0?`Passo ${i} de ${N}. `:'')+a.steps[i];
+  $('.prog span',host).style.width=(N?i/N*100:0)+'%';
+  $$('[data-s]',host).forEach(e=>{const f=+e.getAttribute('data-s'),t=e.hasAttribute('data-to')?+e.getAttribute('data-to'):99;e.classList.toggle('on',i>=f&&i<=t);e.classList.toggle('cur',f===i)});
+  $$('[data-t]',host).forEach(e=>{const p=e.getAttribute('data-t').split(';'),q=(p[Math.min(i,p.length-1)]||'0,0').split(',');e.style.transform=`translate(${q[0]}px,${q[1]}px)`});
+  $$('.slist li',host).forEach(l=>l.classList.toggle('now',+l.dataset.i===i));
+  $('[data-a=prev]',host).disabled=i===0;$('[data-a=next]',host).disabled=i===N;
+  if(a.after)a.after(i,host);
+ }
+ function stop(){if(tm){clearInterval(tm);const k=timers.indexOf(tm);if(k>=0)timers.splice(k,1);tm=null;$('[data-a=play]',host).textContent='▶ Reproduzir'}}
+ host.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]'),l=e.target.closest('.slist li');
+  if(l){stop();i=+l.dataset.i;render();return}
+  if(!b)return;const k=b.dataset.a;
+  if(k==='next'){stop();if(i<N)i++;render()}
+  else if(k==='prev'){stop();if(i>0)i--;render()}
+  else if(k==='reset'){stop();i=0;render()}
+  else if(k==='play'){ if(tm){stop();return} if(i>=N)i=0;render();b.textContent='⏸ Pausar';tm=setInterval(()=>{if(i<N){i++;render()}else stop()},3800);timers.push(tm)}
+ });
+ render();
+}
+
+/* ---------- gantt ---------- */
+const PM={c:['g-c',r=>r.k],e:['g-e','E/S'],w:['g-w','espera'],'.':['g-n','']};
+const CM={A:['g-u','A'],B:['g-u','B'],C:['g-u','C'],'.':['g-f','livre']};
+const EM={u:['g-c','útil'],w:['g-w','espera'],p:['g-p','pergunta'],i:['g-i','aviso'],s:['g-e','inicia'],'.':['g-n','']};
+function gantt(rows,n,map){return `<div class="gantt"><div class="gtime"><div class="glab">tempo →</div><div class="gtl" style="--n:${n}">${Array.from({length:n},(_,i)=>`<span>${i+1}</span>`).join('')}</div></div>`+rows.map((r,ri)=>`<div class="grow" data-row="${ri}"><div class="glab">${r.l}</div><div class="gcells" style="--n:${n}">${Array.from({length:n},(_,i)=>{const ch=r.s[i]||'.',m=(r.m||map)[ch]||['g-n',''];return `<div class="g ${m[0]}" data-c="${i}">${typeof m[1]==='function'?m[1](r):m[1]}</div>`}).join('')}</div></div>`).join('')+`</div>`}
+function ganttAfter(cols){return (i,h)=>{const c=cols[i];$$('.g',h).forEach(g=>g.classList.toggle('hid',+g.dataset.c>=c))}}
+
+/* ---------- jogos ---------- */
+function matching(host,lines){
+ const R=shuffle(lines.map((l,i)=>({i,t:l[1]})));
+ host.innerHTML=`<h3>🧩 Jogo: ligue os pares</h3><p class="small">Toque em um item da esquerda. Depois toque no par da direita.</p><div class="mcols"><div class="mcol">${lines.map((l,i)=>`<button class="btn mi" data-l="${i}">${l[0]}</button>`).join('')}</div><div class="mcol">${R.map(r=>`<button class="btn mi" data-r="${r.i}">${r.t}</button>`).join('')}</div></div><p class="fb" aria-live="polite"></p>`;
+ let sel=null,ok=0;const fb=$('.fb',host);
+ host.addEventListener('click',e=>{const b=e.target.closest('.mi');if(!b||b.classList.contains('done'))return;
+  if(b.dataset.l!==undefined){$$('[data-l]',host).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b.dataset.l;fb.textContent='';return}
+  if(sel===null){fb.textContent='Escolha primeiro um item da esquerda.';return}
+  if(b.dataset.r===sel){b.classList.add('done');const l=$(`[data-l="${sel}"]`,host);l.classList.remove('sel');l.classList.add('done');sel=null;ok++;fb.textContent=ok===lines.length?'🎉 Muito bem! Todos os pares estão certos.':'✔ Par certo!'}
+  else{b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),400);fb.textContent='✖ Esse não é o par. Tente de novo.'}
+ });
+}
+function ordering(host,items){
+ const S=shuffle(items.map((t,i)=>({i,t})));let next=0;
+ host.innerHTML=`<h3>🔢 Jogo: coloque na ordem</h3><p class="small">Toque nos passos na ordem certa, do primeiro ao último.</p><div class="mcol">${S.map(s=>`<button class="btn mi" data-o="${s.i}">${s.t}</button>`).join('')}</div><p class="fb" aria-live="polite"></p><button class="btn" data-reset>↺ Jogar de novo</button>`;
+ const fb=$('.fb',host);
+ host.addEventListener('click',e=>{
+  if(e.target.closest('[data-reset]')){ordering(host,items);return}
+  const b=e.target.closest('.mi');if(!b||b.classList.contains('done'))return;
+  if(+b.dataset.o===next){b.classList.add('done');b.textContent=(next+1)+'. '+b.textContent;next++;fb.textContent=next===items.length?'🎉 Ordem certa!':'✔ Certo! Qual vem depois?'}
+  else{b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),400);fb.textContent='✖ Ainda não é esse. Pense: o que vem '+(next===0?'primeiro':'depois do passo '+next)+'?'}
+ });
+}
+
+/* ---------- Libras ---------- */
+function libras(key,label){return `<details class="libras"><summary>🤟 Vídeo em Libras: ${label}</summary><p class="small">Grave com a intérprete ou escolha um vídeo do seu aparelho. O vídeo fica só no seu aparelho. Use legenda em português no vídeo.</p><label>Escolher vídeo<input type="file" accept="video/*" data-libras></label><div class="vslot"></div><label>Anotações: sinal combinado com a intérprete, observações<textarea rows="2" data-note="${key}"></textarea></label></details>`}
+document.addEventListener('change',e=>{const f=e.target;if(f.matches('input[data-libras]')&&f.files[0]){const s=f.closest('details').querySelector('.vslot');s.innerHTML='';const v=document.createElement('video');v.controls=true;v.src=URL.createObjectURL(f.files[0]);v.setAttribute('aria-label','Vídeo em Libras');s.appendChild(v)}});
+document.addEventListener('input',e=>{const t=e.target;if(t.matches('textarea[data-note]'))store.set('note:'+t.dataset.note,t.value)});
+function restoreNotes(r){$$('textarea[data-note]',r).forEach(t=>{const v=store.get('note:'+t.dataset.note,'');if(v)t.value=v})}
+
+/* ---------- animações por aula ---------- */
+const G=id=>GLOSSARIO.find(g=>g.id===id);
+const EX={};
+const ORDEM={
+1:['O aplicativo faz um pedido','O pedido passa pelo SO','O SO usa o hardware','O hardware responde','O SO entrega o resultado ao aplicativo'],
+2:['Válvulas e painéis','Transistores e lotes (batch)','Circuitos integrados e multiprogramação','Computadores pessoais e redes','Sistemas distribuídos e interface gráfica'],
+3:['Código-fonte','Compilador','Módulo objeto','Linker','Programa executável','Loader','Memória principal','CPU executa'],
+4:['O disco envia a interrupção','A CPU guarda o estado (marcador)','A CPU executa a rotina de tratamento','A CPU restaura o estado','O programa continua de onde parou'],
+5:['O programa toca a campainha (system call)','A CPU muda para o modo kernel','O SO executa o serviço','A CPU volta ao modo usuário','O resultado volta ao programa'],
+6:['P1 pega R1','P2 pega R2','P1 pede R2 e espera','P2 pede R1 e espera','Impasse: ninguém avança']};
+
+EX[1]=[
+h=>stepper(h,{title:'🎬 O caminho de um pedido pelas camadas',
+ scene:SV('Três camadas empilhadas: aplicativo, sistema operacional e hardware. Uma ficha de pedido desce e sobe.',
+  B(200,20,320,70,'blue','Aplicativo|(navegador, jogo)')+B(200,115,320,70,'orange','Sistema operacional')+B(200,210,320,70,'green','Hardware|(disco, memória, tela)')+
+  Tok(120,55,'pedido','data-s="1" data-to="3" data-t="0,0;0,0;0,95;0,190"')+Tok(120,55,'resposta','data-s="4" data-t="0,0;0,0;0,0;0,0;0,95;0,0"')),
+ steps:['As camadas: aplicativo em cima, hardware embaixo.','O aplicativo faz um pedido: ler um arquivo.','O pedido não vai direto ao hardware. Ele passa pelo sistema operacional.','O SO traduz o pedido e usa o hardware (o disco).','O hardware responde. A resposta sobe até o SO.','O SO entrega o resultado ao aplicativo. O aplicativo nunca tocou no hardware.']}),
+h=>stepper(h,{title:'🎬 Sem SO (estilo DOS) e com SO moderno',
+ scene:SV('Dois programas escrevendo no mesmo disco, com conflito. Depois o SO fica no meio.',
+  B(40,30,150,70,'blue','Programa A')+B(40,190,150,70,'orange','Programa B')+B(520,110,160,80,'green','Disco')+
+  Ln(190,65,520,135,'data-s="1" data-to="3"')+Ln(190,225,520,165,'data-s="2" data-to="3"')+
+  `<g data-s="3" data-to="3"><rect class="down" x="520" y="110" width="160" height="80" rx="12"/><text x="600" y="156" text-anchor="middle" class="big">💥 conflito</text></g>`+
+  B(290,100,140,100,'yellow','SO|organiza e|protege','data-s="4"')+Ln(190,65,290,135,'data-s="4"')+Ln(190,225,290,165,'data-s="4"')+Ln(430,150,520,150,'data-s="4"')),
+ steps:['No DOS não havia proteção. Os programas falavam direto com o hardware.','O programa A escreve no disco.','O programa B escreve no mesmo lugar.','Conflito! Os dados se misturam e o sistema pode travar.','No SO moderno, o SO fica no meio. Ele organiza o uso do disco e protege os programas uns dos outros.']})
+];
+
+EX[2]=[
+h=>{const P=[['🔌','Válvulas e painéis','aprox. 1945–1955','Não existia SO. A pessoa ligava fios e painéis para programar.'],['💳','Transistores e lotes (batch)','aprox. 1955–1965','As tarefas entravam em lotes, em cartões. A pessoa não conversava com o computador.'],['🔀','Circuitos integrados','aprox. 1965–1980','Vários programas ao mesmo tempo (multiprogramação). Nascem o spooling, o tempo compartilhado e o UNIX.'],['🖥️','Computadores pessoais','aprox. 1980–1990','Multitarefa, vários processadores e redes de computadores.'],['🌐','Distribuídos e gráficos','1991–2000','Sistemas distribuídos, interface gráfica e processadores com vários núcleos.']];
+ h.innerHTML=`<h3>🕰️ Linha do tempo: toque em cada fase</h3><div class="tl" role="tablist">${P.map((p,i)=>`<button class="btn" role="tab" data-p="${i}"><span>${p[0]}</span>Fase ${i+1}</button>`).join('')}</div><div class="panel" aria-live="polite"><b>Toque em uma fase.</b></div><p class="small">As datas das fases são aproximadas. Confira com o caderno antes da aula.</p>`;
+ h.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=P[+b.dataset.p];$$('[data-p]',h).forEach(x=>x.setAttribute('aria-selected',x===b));$('.panel',h).innerHTML=`<h3 style="margin-top:0">${p[0]} ${p[1]}</h3><p><b>${p[2]}</b></p><p>${p[3]}</p>`})},
+h=>stepper(h,{title:'🎬 Um programa por vez (monoprogramação)',
+ scene:`<div class="legend"><span><span class="g g-c">A</span> usa a CPU</span><span><span class="g g-e">E/S</span> espera o disco</span><span><span class="g g-f">livre</span> CPU parada</span></div>`+gantt([{l:'Programa A',s:'cceeec......',k:'A'},{l:'Programa B',s:'......cceeec',k:'B'},{l:'CPU',s:'AA...ABB...B',m:CM}],12,PM),
+ cols:[0,2,5,6,8,12],
+ steps:['Um programa por vez. Cada coluna é um instante de tempo.','O programa A usa a CPU.','A espera o disco (E/S). A CPU fica parada, sem fazer nada.','A termina. Só agora o B começa.','B também espera o disco. A CPU para de novo.','Tempo total: 12. A CPU ficou parada 6 vezes.'],
+ after:ganttAfter([0,2,5,6,8,12])}),
+h=>stepper(h,{title:'🎬 Vários programas ao mesmo tempo (multiprogramação)',
+ scene:`<div class="legend"><span><span class="g g-c">A</span> usa a CPU</span><span><span class="g g-e">E/S</span> espera o disco</span><span><span class="g g-w">espera</span> espera a CPU</span></div>`+gantt([{l:'Programa A',s:'cceeec......',k:'A'},{l:'Programa B',s:'wwcceeec....',k:'B'},{l:'CPU',s:'AABB.A.B....',m:CM}],12,PM),
+ steps:['A e B estão na memória ao mesmo tempo.','A usa a CPU. B espera a vez.','A foi para o disco (E/S). A CPU ficou livre. B usa a CPU.','Os dois esperam o disco por um instante.','A volta para a CPU. B ainda espera o disco.','B termina. Tempo total: 8, em vez de 12. A CPU ficou parada só 2 vezes.'],
+ after:ganttAfter([0,2,4,5,6,8])}),
+h=>stepper(h,{title:'🎬 Tempo compartilhado (time-sharing)',
+ scene:`<div class="legend"><span><span class="g g-c">A</span> turno do usuário</span><span><span class="g g-w">espera</span> espera o turno</span></div>`+gantt([{l:'Usuário A',s:'cwwcwwcwwcww',k:'A'},{l:'Usuário B',s:'wcwwcwwcwwcw',k:'B'},{l:'Usuário C',s:'wwcwwcwwcwwc',k:'C'},{l:'CPU',s:'ABCABCABCABC',m:CM}],12,PM),
+ steps:['Três usuários no mesmo computador.','Cada usuário recebe um turno pequeno na CPU.','O turno passa para o próximo, e o próximo.','O ciclo se repete muito rápido. Cada usuário sente que o computador é só dele.'],
+ after:ganttAfter([0,3,6,12])})
+];
+
+EX[3]=[
+h=>{const L=[['Registradores','⚡⚡⚡⚡','▪','Dentro da CPU. Minúsculos e os mais rápidos.',90],['Cache (L1 e L2)','⚡⚡⚡','▪▪','Perto da CPU. Guarda o que se usa muito.',160],['Memória principal (RAM)','⚡⚡','▪▪▪','Guarda os programas que estão rodando. Apaga ao desligar.',250],['Memória secundária (HD)','⚡','▪▪▪▪','Guarda por muito tempo. É lenta, grande e barata.',340]];
+ h.innerHTML=`<h3>🔺 Pirâmide da memória: toque em cada nível</h3><div class="pyr">${L.map((l,i)=>`<button class="btn" style="--w:${l[4]}px;max-width:100%" data-l="${i}">${l[0]}</button>`).join('')}</div><div class="panel" aria-live="polite"><b>Quanto mais alto, mais rápido e menor.</b></div>`;
+ h.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;const l=L[+b.dataset.l];$$('[data-l]',h).forEach(x=>x.setAttribute('aria-selected',x===b));$('.panel',h).innerHTML=`<p><b>${l[0]}</b></p><p>${l[3]}</p><p>Velocidade: <span class="meter">${l[1]}</span><br>Tamanho: <span class="meter">${l[2]}</span></p>`})},
+h=>{const V=['12','A','7','OK','3','Z','9','4'];
+ h.innerHTML=`<h3>🔢 Células e endereços da memória</h3><p>Cada célula tem um <b>endereço</b> (o número da gaveta) e guarda um <b>conteúdo</b>. Toque em um endereço.</p><div class="ram">${V.map((v,i)=>`<button class="ramc" data-a="${i}"><b>endereço ${i}</b>${v}</button>`).join('')}</div><div class="panel" aria-live="polite"><b>Escolha um endereço.</b></div>`;
+ h.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;$$('.ramc',h).forEach(x=>x.classList.toggle('hl',x===b));$('.panel',h).innerHTML=`A CPU pede: <b>"ler o endereço ${b.dataset.a}"</b>.<br>A memória responde com o conteúdo: <b>${V[+b.dataset.a]}</b>.`})},
+h=>stepper(h,{title:'🎬 Os três barramentos',
+ scene:SV('A CPU e a memória ligadas por três vias: endereços, controle e dados.',
+  B(30,60,140,180,'blue','CPU')+B(550,30,140,240,'green','Memória')+
+  Ln(170,70,550,70,'')+Ln(170,150,550,150,'')+Ln(550,230,170,230,'')+
+  Tx(360,58,'via de ENDEREÇOS','','big')+Tx(360,138,'via de CONTROLE','','big')+Tx(360,218,'via de DADOS','','big')+
+  Tok(200,90,'end. 5','data-s="1" data-to="1" data-t="0,0;310,0"')+Tok(200,170,'ler','data-s="2" data-to="2" data-t="0,0;0,0;310,0"')+Tok(520,250,'dado 9','data-s="3" data-to="3" data-t="0,0;0,0;0,0;-310,0"')),
+ steps:['Três vias ligam a CPU à memória. Cada via leva um tipo de coisa.','Via de endereços: a CPU diz qual célula quer. Exemplo: a célula 5.','Via de controle: a CPU manda o sinal "ler".','Via de dados: a memória devolve o conteúdo da célula 5.']}),
+h=>stepper(h,{title:'🎬 Do código ao programa rodando',
+ scene:`<div class="flow">${[['📝','Código-fonte','escrito pela pessoa'],['🏭','Compilador','traduz'],['📦','Módulo objeto','ainda incompleto'],['🔗','Linker','junta as peças'],['⚙️','Executável','programa pronto'],['🚚','Loader','carrega'],['🧩','Memória','programa na RAM'],['🧮','CPU','executa']].map((f,i)=>`<div class="fi" data-s="${i+1}"><span>${f[0]}</span><b>${f[1]}</b><small>${f[2]}</small></div>${i<7?`<div class="fa" data-s="${i+2}">➜</div>`:''}`).join('')}</div>`,
+ steps:['O caminho de um programa até rodar.','O código-fonte é o texto que a pessoa escreve.','O compilador traduz o código para linguagem de máquina.','O resultado é o módulo objeto. Ele ainda não roda sozinho.','O linker junta o módulo objeto com as bibliotecas.','Sai o programa executável.','O loader coloca o executável na memória principal.','O programa agora está na RAM.','A CPU executa o programa. O interpretador é diferente: ele traduz e executa linha por linha, sem gerar executável.']})
+];
+
+EX[4]=[
+h=>stepper(h,{title:'🎬 Como funciona uma interrupção',
+ scene:SV('Programa com quatro instruções. O disco avisa, a CPU guarda um marcador, trata o aviso e continua.',
+  [0,1,2,3].map(i=>B(60,30+i*60,200,44,'blue','Instrução '+(i+1))).join('')+
+  B(400,110,200,80,'orange','Rotina de tratamento')+B(560,20,140,60,'green','Disco')+
+  `<g data-s="1" data-to="3" class="blink"><text x="630" y="108" text-anchor="middle" style="font-size:30px">🚨</text></g>`+
+  B(400,215,200,50,'purple','📑 Marcador: estado salvo','data-s="2" data-to="3"')+
+  `<g data-t="0,0;0,60;0,120;120,100;0,180"><text x="268" y="58" style="font-size:20px;font-weight:bold">◀ CPU</text></g>`),
+ steps:['A CPU executa as instruções do programa, uma por vez.','O disco termina o trabalho e envia uma interrupção. A luz de aviso acende.','A CPU termina a instrução atual e guarda o estado do programa (o marcador).','A CPU vai para a rotina de tratamento e resolve o aviso.','A CPU tira o marcador (restaura o estado) e continua de onde parou.']}),
+h=>stepper(h,{title:'🎬 Os 4 modelos de entrada e saída (o forno)',
+ scene:`<div class="legend"><span><span class="g g-w">espera</span> CPU parada esperando</span><span><span class="g g-p">pergunta</span> CPU pergunta se terminou</span><span><span class="g g-c">útil</span> CPU faz outro trabalho</span><span><span class="g g-i">aviso</span> CPU atende o aviso</span><span><span class="g g-e">inicia</span> CPU só dá a partida</span></div>`+gantt([{l:'1. Programada',s:'wwwwwwuuu'},{l:'2. Polling',s:'upupupuuu'},{l:'3. Interrupção',s:'uiuiuiuiu'},{l:'4. DMA',s:'suuuuuuui'}],9,EM),
+ steps:['O forno esquentando é o dispositivo trabalhando. A CPU é você. O que você faz enquanto espera?','1. E/S programada: você fica olhando o forno. A CPU espera parada (espera ocupada).','2. Polling: você faz outras coisas e abre o forno de vez em quando para perguntar.','3. Por interrupção: o forno avisa (timer). A cada byte, a CPU atende um aviso.','4. DMA: o controlador copia o bloco inteiro para a memória. A CPU só dá a partida e recebe um único aviso no fim.'],
+ after:(i,h)=>$$('.grow',h).forEach(r=>r.classList.toggle('hid',+r.dataset.row>=i))})
+];
+
+EX[5]=[
+h=>stepper(h,{title:'🎬 Modo usuário, modo kernel e system call',
+ scene:SV('Programa no modo usuário toca a campainha, passa pela porta e o SO executa o serviço no modo kernel.',
+  `<rect class="b t-blue" x="20" y="40" width="300" height="240" rx="14"/><rect class="b t-orange" x="400" y="40" width="300" height="240" rx="14"/>`+
+  Tx(170,68,'MODO USUÁRIO','','big')+Tx(550,68,'MODO KERNEL','','big')+
+  B(50,130,150,90,'card','Programa')+B(430,100,240,60,'yellow','Serviço do SO|(abrir arquivo)','data-s="4" data-to="4"')+B(430,180,240,60,'card','Hardware')+
+  `<rect class="b t-card" x="335" y="110" width="50" height="130" rx="8"/><text x="360" y="180" text-anchor="middle" style="font-size:26px">🚪</text>`+
+  Ln(200,160,330,160,'data-s="1" data-to="1"')+`<text x="360" y="104" text-anchor="middle" data-s="1" data-to="1" style="font-size:30px">⛔</text>`+
+  `<text x="360" y="104" text-anchor="middle" data-s="2" data-to="2" style="font-size:30px">🛎️</text>`+
+  `<text x="360" y="104" text-anchor="middle" data-s="3" data-to="4" style="font-size:30px">🔑</text>`+
+  Ln(200,160,430,130,'data-s="3" data-to="3"')+Ln(430,215,200,200,'data-s="5"')+
+  Tx(360,22,'CPU em modo USUÁRIO','data-s="0" data-to="2"','big')+Tx(360,22,'CPU em modo KERNEL','data-s="3" data-to="4"','big')+Tx(360,22,'CPU em modo USUÁRIO','data-s="5"','big')),
+ steps:['O programa roda no modo usuário. Ali só valem instruções seguras.','O programa tenta uma instrução privilegiada (mexer no disco direto). A porta fecha: erro de proteção.','Então ele toca a campainha: faz uma system call (pedido ao SO).','A CPU muda para o modo kernel. A porta abre com o cartão.','O SO executa o serviço no modo kernel, usando o hardware.','O SO devolve o resultado. A CPU volta ao modo usuário.']}),
+h=>{const A=[['Monolítica','🧱',SV('Arquitetura monolítica: um bloco só com todas as rotinas ligadas entre si.',`<rect class="b t-orange" x="130" y="20" width="460" height="260" rx="14"/>`+[['Processos',170,50],['Memória',350,50],['Arquivos',170,130],['E/S',350,130],['Rede',170,210],['Proteção',350,210]].map(a=>B(a[1],a[2],150,56,'card',a[0])).join('')+Ln(245,106,245,130,'')+Ln(425,106,425,130,'')+Ln(320,78,350,78,'')+Ln(320,158,350,158,'')+Ln(245,186,245,210,'')+Ln(425,186,425,210,'')),'Tudo no mesmo bloco. As rotinas se chamam livremente. É rápido, mas um erro pode derrubar tudo.'],['Em camadas','🥞',SV('Arquitetura em camadas: quatro andares, cada um usa só o de baixo.',B(150,15,420,58,'blue','Camada 3: programas')+B(150,85,420,58,'purple','Camada 2: arquivos e E/S')+B(150,155,420,58,'orange','Camada 1: memória e processos')+B(150,225,420,58,'green','Camada 0: hardware')+Ln(360,73,360,85,'')+Ln(360,143,360,155,'')+Ln(360,213,360,225,''),288),'Cada camada fala só com a vizinha de baixo. É organizado e fácil de testar, mas é mais lento.'],['Microkernel','🔬',SV('Microkernel: núcleo pequeno no centro e serviços em volta, trocando mensagens.',B(280,110,160,80,'orange','Microkernel|(mínimo)')+B(50,30,150,56,'blue','Arquivos')+B(520,30,150,56,'blue','Rede')+B(50,214,150,56,'blue','Drivers')+B(520,214,150,56,'blue','Janelas')+Ln(200,70,280,125,'')+Ln(520,70,440,125,'')+Ln(200,230,280,175,'')+Ln(520,230,440,175,'')),'O núcleo é mínimo. Os serviços rodam fora dele e trocam mensagens. Se um serviço falha, o resto continua.']];
+ h.innerHTML=`<h3>🏗️ Três jeitos de montar o núcleo</h3><div class="tabs" role="tablist">${A.map((a,i)=>`<button class="btn" role="tab" data-k="${i}" aria-selected="${i===0}">${a[1]} ${a[0]}</button>`).join('')}</div><div class="scene arch"></div><div class="cap"></div>`;
+ const show=i=>{$('.arch',h).innerHTML=A[i][2];$('.cap',h).textContent=A[i][3];$$('[data-k]',h).forEach(b=>b.setAttribute('aria-selected',+b.dataset.k===i))};
+ h.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)show(+b.dataset.k)});show(0)}
+];
+
+EX[6]=[
+h=>stepper(h,{title:'🎬 Programa e processo',
+ scene:SV('Programa parado no disco. Processos em execução na memória.',
+  B(40,100,170,90,'yellow','📄 Programa|no disco|parado')+B(480,30,200,90,'blue','⚙️ Processo 1|na memória','data-s="2"')+B(480,180,200,90,'blue','⚙️ Processo 2|mesmo programa','data-s="4"')+
+  Ln(210,130,480,85,'data-s="2"')+Ln(210,160,480,225,'data-s="4"')+Tx(580,142,'contador: instrução 3','data-s="3"','','middle')),
+ steps:['O programa é uma receita guardada no disco. Está parado.','Ele ainda não faz nada sozinho.','Ao executar, o SO cria um processo na memória. Processo é o programa em execução.','O processo tem seus recursos e um contador que diz qual instrução vem agora.','Duas janelas do mesmo programa são dois processos diferentes.']}),
+h=>stepper(h,{title:'🎬 Deadlock (impasse)',
+ scene:SV('Dois processos e dois recursos. Cada processo segura um e pede o outro.',
+  B(30,120,130,60,'blue','Processo P1')+B(560,120,130,60,'orange','Processo P2')+B(300,20,120,64,'green','R1|impressora')+B(300,216,120,64,'green','R2|disco')+
+  Ln(300,60,160,125,'data-s="1"')+Ln(420,250,560,175,'data-s="2"')+Ln(160,175,300,240,'data-s="3"',true)+Ln(560,125,420,60,'data-s="4"',true)+
+  `<g data-s="5"><rect class="down" x="250" y="125" width="220" height="50" rx="10"/><text x="360" y="157" text-anchor="middle" class="big">⛔ IMPASSE</text></g>`+
+  Tx(360,296,'linha cheia = tem o recurso · linha tracejada = pede o recurso','','','middle'),300),
+ steps:['Dois processos, dois recursos. Cada recurso só pode ser usado por um processo por vez.','P1 pega R1 (a impressora).','P2 pega R2 (o disco).','P1 pede R2. Precisa esperar P2 soltar.','P2 pede R1. Precisa esperar P1 soltar.','Deadlock! Cada um espera o outro. Ninguém avança.','Como evitar: todos pedem os recursos na mesma ordem (primeiro R1, depois R2).']}),
+h=>stepper(h,{title:'🎬 Memória virtual e swap',
+ scene:SV('A memória RAM está cheia. Um processo parado vai para o disco para dar lugar a outro.',
+  `<rect class="b t-card" x="30" y="70" width="420" height="150" rx="12"/>`+Tx(240,60,'Memória principal (RAM)','','big')+
+  B(50,110,80,90,'blue','P1')+B(140,110,80,90,'blue','P2','data-s="0" data-to="2"')+B(230,110,80,90,'blue','P3')+B(320,110,80,90,'blue','P4')+
+  `<rect class="b" x="140" y="110" width="80" height="90" rx="12" style="fill:var(--yellow)" data-s="2" data-to="2" opacity=".6"/>`+
+  B(500,60,100,50,'purple','P5|novo','data-s="1" data-to="3"')+B(480,160,200,110,'green','Disco|(área de swap)')+B(530,215,100,40,'blue','P2','data-s="3"')+B(140,110,80,90,'purple','P5','data-s="4"')+
+  Ln(450,200,480,200,'data-s="3" data-to="3"')+Ln(480,235,450,235,'data-s="5"',true)),
+ steps:['A RAM está cheia: quatro processos.','Chega o processo P5, mas não cabe na RAM.','O SO escolhe P2, que está parado.','Swap out: P2 vai para o disco.','P5 entra no lugar de P2.','Swap in: quando P2 precisar rodar, volta para a RAM. É a memória virtual: o disco ajuda a RAM.']}),
+h=>{const E=[['.txt','texto simples'],['.c','código-fonte em C'],['.exe','programa executável'],['.zip','arquivo compactado'],['.gif','imagem']];
+ h.classList.add('arq');h.innerHTML=`<h3>🗂️ Arquivos, pastas e extensões</h3><div class="tree"><div>📁 <b>Documentos</b></div><div class="l1">📁 <b>Aulas</b></div><div class="l2">📄 so<b>.txt</b> · 💻 programa<b>.c</b></div><div class="l1">📁 <b>Fotos</b></div><div class="l2">🖼️ gato<b>.gif</b> · 🗜️ fotos<b>.zip</b></div><div>⚙️ jogo<b>.exe</b></div></div><p>Toque em uma extensão (o final do nome):</p><div class="chips">${E.map((x,i)=>`<button class="ext" data-x="${i}">${x[0]}</button>`).join('')}</div><div class="panel" aria-live="polite"><b>A extensão mostra o tipo do arquivo.</b></div>`;
+ h.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(b)$('.panel',h).innerHTML=`<b>${E[+b.dataset.x][0]}</b> significa: ${E[+b.dataset.x][1]}.`})},
+h=>stepper(h,{title:'🎬 Driver: o adaptador de tomada',
+ scene:`<div class="flow">${[['📄','Aplicativo','manda imprimir'],['🎛️','Sistema operacional','recebe o pedido'],['🔧','Driver','adaptador da impressora'],['🖨️','Impressora','imprime']].map((f,i)=>`<div class="fi" data-s="${i+1}"><span>${f[0]}</span><b>${f[1]}</b><small>${f[2]}</small></div>${i<3?`<div class="fa" data-s="${i+2}">➜</div>`:''}`).join('')}</div>`,
+ steps:['Cada dispositivo fala de um jeito. Como o SO conversa com todos?','O aplicativo manda imprimir. Ele não sabe nada sobre a impressora.','O SO recebe o pedido, sempre no mesmo formato.','O driver traduz o pedido para a língua daquela impressora.','A impressora imprime. Trocou de impressora? Troca só o driver.']})
+];
+
+/* ---------- páginas ---------- */
+const main=$('#main');
+const pages=[{id:'inicio',nome:'Início'},...AULAS.map(a=>({id:'aula'+a.n,nome:'Aula '+a.n})),{id:'glossario',nome:'Glossário'},{id:'fontes',nome:'Fontes'}];
+$('#nav').innerHTML=pages.map(p=>`<a href="#${p.id}" data-p="${p.id}">${p.nome}</a>`).join('');
+
+const home=document.createElement('section');home.className='page';home.id='inicio';
+home.innerHTML=`<h1>Sistemas Operacionais: revisão visual</h1>
+<div class="card hero"><p>Esta página revisa as 6 aulas do caderno <b>Sistemas Operacionais</b> (Coutinho, IFES, rede e-Tec Brasil). Cada aula tem <b>imagens, animações passo a passo, analogias, jogos, peças para imprimir em 3D</b> e um <b>glossário</b>. Tudo tem texto escrito. Nada depende de som.</p></div>
+<h2>Escolha uma aula</h2>
+<div class="grid">${AULAS.map(a=>`<a class="aulacard" href="#aula${a.n}"><div class="em">${a.e}</div><b>Aula ${a.n}</b><br>${a.titulo}</a>`).join('')}<a class="aulacard vis" href="#glossario"><div class="em">📚</div><b>Glossário</b><br>${GLOSSARIO.length} termos com imagem, exemplo e analogia</a></div>
+<div class="card"><h3>Como cada aula está organizada</h3><ol><li><b>Ideia central</b> em frases curtas.</li><li><b>Palavras-chave</b> ligadas ao glossário.</li><li><b>Animações</b> com legenda sempre visível. Use Próximo e Anterior no seu ritmo.</li><li><b>Analogia</b> com tabela de comparação.</li><li><b>Jogos</b> de ligar pares e de colocar em ordem.</li><li><b>Peça 3D</b> ou versão de papelão.</li></ol></div>
+<div class="card"><h3>Por que esta organização</h3><p>Ela segue o <b>Desenho Universal para a Aprendizagem (DUA)</b> e práticas da educação de surdos que a pesquisa classifica como fortes: <b>organizadores visuais</b>, <b>vocabulário ensinado pelo significado</b> e <b>leitura compartilhada</b>. O ensino é bilíngue: Libras e português escrito (Decreto 5.626/2005).</p><p class="small">As peças 3D e as analogias são recursos didáticos. Não há estudo específico que prove o efeito delas com estudantes surdos.</p></div>
+<div class="card" style="background:var(--tp)"><h3>🤟 Sobre Libras</h3><p>Esta página <b>não traz vídeos em Libras prontos</b>. Muitos termos de informática não têm sinal padronizado. O melhor caminho é <b>combinar o sinal com a intérprete</b> e usar sempre o mesmo. Em cada aula e em cada termo do glossário há um espaço para <b>colocar um vídeo em Libras</b> e anotar o sinal combinado.</p><p>Antes da aula, envie o glossário e esta página para a intérprete e para o AEE.</p></div>
+<div class="card" style="background:var(--tp)"><h3>🤟 Avatar de Libras (VLibras)</h3><p>Use o botão azul com a mão, no canto da tela. Ao abrir, <b>toque em um texto da página</b> e o avatar sinaliza esse texto em Libras. A tradução é automática e pode errar em termos técnicos. Por isso, o sinal combinado com a intérprete vale mais.</p><p class="small">O VLibras é gratuito e do governo federal. Precisa de internet.</p></div>
+<div class="card"><h3>Leitura fácil</h3><p>Use <b>A+</b> e <b>A−</b> para o tamanho da letra e <b>Alto contraste</b> para o fundo escuro. A fonte é Verdana, que ajuda quem tem dificuldade de leitura.</p></div>`;
+main.appendChild(home);
+
+AULAS.forEach(a=>{
+ const s=document.createElement('section');s.className='page';s.id='aula'+a.n;
+ s.innerHTML=`<h1>${a.e} Aula ${a.n}: ${a.titulo}</h1><p class="ideia"><b>Ideia central:</b> ${a.ideia}</p>
+ <div class="card"><h3>🔑 Palavras-chave (toque para ver no glossário)</h3><div class="chips">${a.chaves.map(id=>{const g=G(id);return `<button class="chip" data-g="${id}">${g.e} ${g.t}</button>`}).join('')}</div></div>
+ <div class="anims"></div>
+ <div class="card"><h3>💡 Analogia: ${a.analogia.titulo}</h3><table class="map"><thead><tr><th>Na vida real</th><th>No computador</th></tr></thead><tbody>${a.analogia.linhas.map(l=>`<tr><td>${l[0]}</td><td>${l[1]}</td></tr>`).join('')}</tbody></table><p>${a.analogia.nota}</p></div>
+ <div class="card jm"></div><div class="card jo"></div>
+ <div class="card"><h3>🖨️ Peça 3D: ${a.peca.titulo}</h3><p><b>Material:</b> ${a.peca.material}</p><p><b>Como usar:</b></p><ol>${a.peca.como.map(c=>`<li>${c}</li>`).join('')}</ol><p class="small"><b>Sem impressora 3D:</b> ${a.peca.alt}</p><p class="small">Peças com relevo e texturas diferentes ajudam todos os estudantes. Regra: toda peça tem o nome escrito nela.</p></div>
+ ${libras('aula'+a.n,'resumo da aula '+a.n)}
+ <p>${a.n<6?`<a class="btn pri" style="text-decoration:none;display:inline-block" href="#aula${a.n+1}">Próxima: Aula ${a.n+1} ▶</a>`:`<a class="btn pri" style="text-decoration:none;display:inline-block" href="#glossario">Ir ao glossário ▶</a>`}</p>`;
+ main.appendChild(s);
+ const an=$('.anims',s);(EX[a.n]||[]).forEach(fn=>{const d=document.createElement('div');d.className='card';an.appendChild(d);fn(d)});
+ matching($('.jm',s),a.analogia.linhas);ordering($('.jo',s),ORDEM[a.n]);restoreNotes(s);
+});
+
+/* glossário */
+const gs=document.createElement('section');gs.className='page';gs.id='glossario';
+gs.innerHTML=`<h1>📚 Glossário</h1><p>Toque em um termo para abrir. Combine o sinal em Libras com a intérprete e anote.</p><div class="card"><label>Buscar termo<input type="search" id="gq" placeholder="Digite o termo"></label><label>Aula<select id="ga"><option value="0">Todas as aulas</option>${AULAS.map(a=>`<option value="${a.n}">Aula ${a.n}</option>`).join('')}</select></label><p class="stats" id="gst"></p></div><div class="gl" id="gl"></div>`;
+main.appendChild(gs);
+let known=new Set(store.get('known',[]));
+function gl(){const q=$('#gq').value.trim().toLowerCase(),a=+$('#ga').value;
+ $('#gl').innerHTML=GLOSSARIO.filter(g=>(!a||g.a===a)&&(!q||(g.t+' '+g.d).toLowerCase().includes(q))).map(g=>`<div class="gcard${known.has(g.id)?' known':''}" id="t-${g.id}"><button class="gh" aria-expanded="false"><span class="ge">${g.e}</span><span class="gt">${g.t}</span><span class="ga">aula ${g.a}</span></button><div class="gb" hidden><p><b>O que é:</b> ${g.d}</p><p><b>Exemplo:</b> ${g.x}</p><p><b>Analogia:</b> ${g.n}</p><label><input type="checkbox" data-k="${g.id}" ${known.has(g.id)?'checked':''}> Já sei explicar este termo</label>${libras('t-'+g.id,'sinal de "'+g.t+'"')}</div></div>`).join('')||'<p>Nenhum termo encontrado.</p>';
+ restoreNotes($('#gl'));st()}
+function st(){$('#gst').textContent=`Revisados: ${known.size} de ${GLOSSARIO.length} termos.`}
+gs.addEventListener('click',e=>{const h=e.target.closest('.gh');if(h){const c=h.parentElement,b=$('.gb',c),o=b.hidden;b.hidden=!o;c.classList.toggle('open',o);h.setAttribute('aria-expanded',o)}});
+gs.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){e.target.checked?known.add(k):known.delete(k);store.set('known',[...known]);e.target.closest('.gcard').classList.toggle('known',e.target.checked);st()}});
+$('#gq').addEventListener('input',gl);$('#ga').addEventListener('change',gl);gl();
+function openTerm(id){show('glossario');$('#gq').value='';$('#ga').value='0';gl();const c=$('#t-'+id);if(c){$('.gh',c).click();c.scrollIntoView({block:'center'})}}
+main.addEventListener('click',e=>{const c=e.target.closest('[data-g]');if(c)openTerm(c.dataset.g)});
+
+/* fontes */
+const q=t=>'https://www.google.com/search?q='+encodeURIComponent(t);
+const fs=document.createElement('section');fs.className='page';fs.id='fontes';
+fs.innerHTML=`<h1>🔗 Fontes e para ir além</h1>
+<div class="card"><h3>Material da aula</h3><p>COUTINHO, Bruno Cardoso. <i>Sistemas Operacionais</i>. Instituto Federal do Espírito Santo, rede e-Tec Brasil, 2010. Todo o conteúdo técnico desta página vem das 6 aulas desse caderno. As analogias e as animações são adaptações didáticas.</p></div>
+<div class="card"><h3>Acessibilidade e DUA</h3><ul><li><a href="https://udlguidelines.cast.org" target="_blank" rel="noopener">CAST: diretrizes do Desenho Universal para a Aprendizagem</a></li><li><a href="https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/decreto/d5626.htm" target="_blank" rel="noopener">Decreto 5.626/2005: Libras e português escrito</a></li><li><a href="${q('Clerc Center evidence-based practices deaf students visual organizers vocabulary')}" target="_blank" rel="noopener">Buscar: práticas com evidência para estudantes surdos (Clerc Center, Gallaudet)</a></li></ul></div>
+<div class="card"><h3>Sinais de informática em Libras (para combinar com a intérprete)</h3><p>Estes são trabalhos acadêmicos e glossários que existem. Os links abaixo são buscas, porque os endereços mudam. Confira o sinal com a intérprete antes de usar.</p><ul><li><a href="${q('glossário bilíngue Libras informática dissertação UnB Alex Silva Alves 2020')}" target="_blank" rel="noopener">Buscar: glossário de informática em Libras (UnB, 2020)</a></li><li><a href="${q('glossário Libras informática IFRN sinais termos técnicos')}" target="_blank" rel="noopener">Buscar: glossário de sinais de informática (IFRN)</a></li><li><a href="${q('minidicionário Libras informática IFMA')}" target="_blank" rel="noopener">Buscar: minidicionário de informática em Libras (IFMA)</a></li><li><a href="${q('glossário Libras informática IFF Campos')}" target="_blank" rel="noopener">Buscar: glossário de informática em Libras (IFF Campos)</a></li><li><a href="${q('Glossário Letras-Libras UFSC')}" target="_blank" rel="noopener">Buscar: Glossário Letras-Libras (UFSC)</a></li></ul></div>
+<div class="card"><h3>Combinados com a intérprete</h3><ul><li>Enviar o glossário e esta página antes da aula.</li><li>Combinar um sinal para cada termo técnico e usar sempre o mesmo.</li><li>Evitar soletrar sozinho: o soletrar não explica o sentido.</li><li>Mostrar a imagem primeiro. Depois falar ou sinalizar.</li><li>Dar tempo para olhar a imagem e depois a intérprete. A atenção visual não faz as duas coisas juntas.</li></ul></div>`;
+main.appendChild(fs);
+
+/* rotas */
+function show(id){if(!pages.some(p=>p.id===id))id='inicio';clearTimers();$$('.page').forEach(p=>p.classList.toggle('on',p.id===id));$$('#nav a').forEach(a=>{if(a.dataset.p===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);window.scrollTo(0,0);const a=$(`#nav a[data-p="${id}"]`);if(a&&a.scrollIntoView)a.scrollIntoView({inline:'center',block:'nearest'})}
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+$('#nav').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();show(a.dataset.p)}});
+main.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();show(a.getAttribute('href').slice(1))}});
+
+/* tema e letra */
+let fsz=store.get('fs',18),th=store.get('th',false);
+function applyV(){document.documentElement.style.setProperty('--fs',fsz+'px');document.documentElement.dataset.theme=th?'alto':'';$('#th').setAttribute('aria-pressed',th)}
+$('#fp').onclick=()=>{fsz=Math.min(26,fsz+2);store.set('fs',fsz);applyV()};
+$('#fm').onclick=()=>{fsz=Math.max(14,fsz-2);store.set('fs',fsz);applyV()};
+$('#th').onclick=()=>{th=!th;store.set('th',th);applyV()};
+applyV();show(location.hash.slice(1)||'inicio');
+})();
+</script>
+</body>
+</html>
