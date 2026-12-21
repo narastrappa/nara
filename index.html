@@ -12,11 +12,10 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="topo">
   <div class="menu">
-    <nav aria-label="Menu principal">
+    <nav id="menu" aria-label="Menu principal">
       <a href="#conteudos">Conteúdos</a>
       <a href="#sobre">Sobre</a>
       <a href="#pesquisa">Pesquisa</a>
@@ -177,6 +176,7 @@
 </main>
 
 <footer id="contato" class="contato">
+  <span id="rodape" class="sr-only">Rodapé</span>
   <div class="foto-larga"><img src="img/rodape.jpg" alt=""></div>
   <div class="container faixa">
     <h2>Sugestões? Dúvidas?</h2>
@@ -186,7 +186,8 @@
       <a class="botao" href="mailto:CONTATO@EXEMPLO.COM">Envie um e-mail</a>
     </div>
   </div>
-  <p class="rodape-fim">N.A.R.A. · IF Baiano, campus Alagoinhas</p>
+  <p class="rodape-fim">N.A.R.A. · IF Baiano, campus Alagoinhas · <a href="acessibilidade.html">Acessibilidade</a></p>
 </footer>
+<script src="a11y.js"></script>
 </body>
 </html>

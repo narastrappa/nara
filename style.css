@@ -130,3 +130,24 @@ h2{font-size:clamp(1.9rem,3.5vw,3.3rem);margin:0 0 2rem;font-weight:700;line-hei
 .linha-tempo time{font-weight:700;display:block}
 @media (max-width:900px){.projeto-destaque{grid-template-columns:1fr}.metas{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.metas{grid-template-columns:1fr}}
+
+/* Barra de acessibilidade (padrão eMAG) */
+.barra-acess{display:flex;justify-content:space-between;align-items:center;gap:.5rem 1.5rem;flex-wrap:wrap;background:#14093f;color:#fff;padding:.4rem 4%;font-size:.85rem;position:relative;z-index:20}
+.barra-acess ul{display:flex;flex-wrap:wrap;gap:.3rem .9rem;margin:0;padding:0;list-style:none;align-items:center}
+.barra-acess a{color:#fff;text-decoration:none}
+.barra-acess a:hover{text-decoration:underline}
+.barra-acess a span{display:inline-block;background:var(--ciano);color:var(--indigo);border-radius:4px;padding:0 .35em;font-weight:700;margin-left:.2em}
+.barra-acess button{font:inherit;background:transparent;color:#fff;border:1px solid #ffffff66;border-radius:6px;padding:.3rem .6rem;min-height:36px;min-width:36px;cursor:pointer}
+.barra-acess button:hover,.barra-acess button[aria-pressed=true]{background:var(--ciano);color:var(--indigo);border-color:var(--ciano)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Alto contraste */
+.alto-contraste body,.alto-contraste .topo,.alto-contraste section,.alto-contraste .sobre,.alto-contraste .contato,.alto-contraste .barra-acess{background:#000!important;color:#fff!important}
+.alto-contraste .pilula,.alto-contraste .card,.alto-contraste .novidades,.alto-contraste .link-item,.alto-contraste .membro,.alto-contraste .lista article,.alto-contraste .bloco,.alto-contraste .projeto-destaque,.alto-contraste .metas li,.alto-contraste .etiquetas li{background:#000!important;color:#fff!important;border:2px solid #fff!important;box-shadow:none!important}
+.alto-contraste h1,.alto-contraste h2,.alto-contraste h3,.alto-contraste p,.alto-contraste li,.alto-contraste strong,.alto-contraste span,.alto-contraste time{color:#fff!important}
+.alto-contraste a,.alto-contraste a *{color:#ff0!important}
+.alto-contraste .botao,.alto-contraste .botao.escuro,.alto-contraste .menu a,.alto-contraste .barra-acess button{background:#000!important;color:#ff0!important;border:2px solid #ff0!important}
+.alto-contraste .selo-proj,.alto-contraste .avatar{background:#000!important;border:2px solid #fff;color:#ff0!important;text-shadow:none}
+.alto-contraste img{filter:grayscale(1) contrast(1.2)}
+.alto-contraste :focus-visible{outline:3px solid #ff0!important}
+.alto-contraste .barra-acess a span{background:#ff0!important;color:#000!important}

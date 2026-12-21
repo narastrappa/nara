@@ -10,10 +10,9 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo interno">
   <div class="menu">
-    <nav aria-label="Menu principal">
+    <nav id="menu" aria-label="Menu principal">
       <a href="index.html">Início</a>
       <a href="disciplinas.html">Disciplinas</a>
       <a href="pesquisa.html">Pesquisa</a>
@@ -39,7 +38,9 @@
   </section>
 </main>
 <footer class="contato">
-  <p class="rodape-fim" style="padding-top:1.5rem">N.A.R.A. · IF Baiano, campus Alagoinhas · <a href="index.html">Voltar ao início</a></p>
+  <span id="rodape" class="sr-only">Rodapé</span>
+  <p class="rodape-fim" style="padding-top:1.5rem">N.A.R.A. · IF Baiano, campus Alagoinhas · <a href="acessibilidade.html">Acessibilidade</a> · <a href="index.html">Voltar ao início</a></p>
 </footer>
+<script src="a11y.js"></script>
 </body>
 </html>
