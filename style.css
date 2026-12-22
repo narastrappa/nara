@@ -106,6 +106,7 @@ section{padding:5rem 0}
 .membro .papel{font-weight:600;margin:0 0 .6rem}
 .membro p{margin:0;font-size:.95rem}
 .membro .lattes{margin-top:.8rem;font-weight:600}
+.grupo-cnpq{text-align:center;margin:2.5rem 0 0}
 
 /* Novidades */
 .nov-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:4rem;align-items:center}
