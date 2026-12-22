@@ -1,7 +1,7 @@
 :root{--marinho:#22295f;--anel:#323d6f;--ceu:#e5fbff;--branco:#fff;--vermelho:#ff0019;--azul:#00b6eb;--verde:#00be5c;--amarelo:#ffc600;--titulo:"Raleway",system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"Poppins",system-ui,sans-serif;color:var(--marinho);background:var(--ceu);line-height:1.65;overflow-x:clip}
+body{margin:0;font-family:"Poppins",system-ui,sans-serif;color:var(--marinho);background:var(--ceu);line-height:1.65;overflow-x:clip;overflow-wrap:anywhere;hyphens:manual}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 .container{width:min(1200px,90%);margin-inline:auto}
@@ -39,11 +39,11 @@ section{padding:5rem 0}
 .chamada::before{content:"";position:absolute;z-index:-1;right:-1rem;top:22%;width:210px;aspect-ratio:1;border-radius:50%;border:58px solid var(--anel)}
 .chamada::after{content:"";position:absolute;right:0;bottom:.5rem;width:88px;height:40px;background:radial-gradient(circle,#fff 4px,transparent 4.6px) 0 0/22px 20px}
 .pilula{display:inline-block;margin:0 0 1.6rem;background:var(--azul);color:var(--marinho);font-weight:600;padding:.6rem 1.5rem;border-radius:999px}
-.topo h1{margin:0;font-size:clamp(2.1rem,4.3vw,3.7rem);line-height:1.12;text-wrap:initial}
+.topo h1{margin:0;font-size:min(clamp(2.1rem,4.3vw,3.7rem),11vw);line-height:1.12;text-wrap:initial}
 .c-vermelho{color:#ff3b4e}.c-azul{color:var(--azul)}.c-verde{color:var(--verde)}.c-amarelo{color:var(--amarelo)}
 .topo .subtitulo{margin:0 0 2rem;max-width:34em;font-size:1.1rem}
 .interno .abertura{padding:2rem 0 4rem}
-.interno h1{font-size:clamp(2.4rem,6vw,4.4rem)}
+.interno h1{font-size:min(clamp(2.4rem,6vw,4.4rem),12vw)}
 .interno .subtitulo{margin:0}
 .interno::after{content:"";position:absolute;z-index:-1;right:0;bottom:0;width:260px;height:130px;background:radial-gradient(circle at 100% 100%,var(--vermelho) 130px,transparent 130.5px) 0 0/130px 130px no-repeat,radial-gradient(circle at 100% 100%,var(--amarelo) 130px,transparent 130.5px) 130px 0/130px 130px no-repeat}
 
@@ -127,6 +127,7 @@ section{padding:5rem 0}
 
 /* Listas das páginas internas */
 .lista{display:grid;gap:1.6rem}
+.lista article,.bloco,.projeto-destaque>*{min-width:0}
 .lista article{background:var(--branco);padding:2rem 2.2rem}
 .lista article>:last-child,.com-icone p:last-child{margin-bottom:0}
 .lista .com-icone{display:grid;grid-template-columns:150px minmax(0,1fr);gap:2rem;align-items:center;padding:0 2rem 0 0}
