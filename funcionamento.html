@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funcionamento e regras · N.A.R.A.</title>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icone-192.png">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;1,400&family=Raleway:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=198479b2">
+</head>
+<body>
+<header class="topo interno">
+  <div class="menu">
+    <a class="marca" href="index.html">
+      <img src="img/logo-nara.webp" alt="N.A.R.A., Núcleo de Aprendizagem em Robótica e Acessibilidade" width="1100" height="299">
+    </a>
+    <nav id="menu" aria-label="Menu principal">
+      <a href="index.html">Início</a>
+      <details class="submenu">
+        <summary>Quem somos</summary>
+        <div>
+          <a href="index.html#sobre">Sobre o Núcleo</a>
+          <a href="index.html#equipe">Equipe</a>
+          <a href="funcionamento.html">Funcionamento e regras do N.A.R.A.</a>
+        </div>
+      </details>
+      <a href="disciplinas.html">Disciplinas</a>
+      <a href="pesquisa.html">Pesquisa</a>
+      <a href="adaptacoes.html">Adaptações</a>
+    </nav>
+  </div>
+  <div class="container abertura">
+    <h1>Funcionamento e regras do N.A.R.A.</h1>
+    <div class="faixa-cores" aria-hidden="true"></div>
+    <p class="subtitulo">Como o núcleo trabalha: encontros, funções, projetos, laboratório e convivência</p>
+  </div>
+</header>
+<main id="conteudo">
+  <section>
+    <div class="container manual">
+      <nav class="capitulos" aria-label="Capítulos">
+        <h2>Capítulos</h2>
+        <ul>
+          <li><a href="#semana">A semana</a></li>
+          <li><a href="#pessoas">Pessoas</a></li>
+          <li><a href="#reunioes">Reuniões</a></li>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#ferramentas">Ferramentas</a></li>
+          <li><a href="#entrada">Entrada e saída</a></li>
+          <li><a href="#laboratorio">Laboratório</a></li>
+          <li><a href="#convivencia">Convivência e dados</a></li>
+          <li><a href="#ano">O ano</a></li>
+          <li><a href="#se-entao">Se… então…</a></li>
+          <li><a href="#trava">Onde trava</a></li>
+          <li><a href="#obrigacoes">Obrigações</a></li>
+          <li><a href="#modelos">Modelos</a></li>
+          <li><a href="#referencias">De onde veio</a></li>
+        </ul>
+      </nav>
+      <div class="manual-corpo">
+      <article class="bloco" id="travou">
+        <h2>Travou? Escolha o que está acontecendo</h2>
+        <div class="escolhas">
+          <button type="button" class="escolha" aria-pressed="false" data-resposta="Chame uma pessoa e diga: “fica 10 minutos comigo enquanto eu começo?”. Comecem só pelo primeiro pedaço.">Não consigo começar</button>
+          <button type="button" class="escolha" aria-pressed="false" data-resposta="Não recupere o atraso. Apareça no próximo encontro e escolha um passo por projeto. O que ficou para trás é apagado ou refeito.">Passei semanas sem mexer nisso</button>
+          <button type="button" class="escolha" aria-pressed="false" data-resposta="Escreva uma frase no Notion, em Projetos, como “Ideia”. Ela será lida na reunião mensal. Agora, volte ao que estava fazendo.">Tive uma ideia nova</button>
+          <button type="button" class="escolha" aria-pressed="false" data-resposta="Escreva o bilhete de retomada: parei em, a próxima ação é, preciso de. Depois, feche tudo e saia do lugar.">Não consigo parar</button>
+          <button type="button" class="escolha" aria-pressed="false" data-resposta="Escreva três linhas: o que mudou, o que continua igual, qual é o próximo passo. Mande no Slack.">O plano mudou</button>
+          <button type="button" class="escolha" aria-pressed="false" data-resposta="Escreva “pausa” no Slack. Outra pessoa da equipe assume o que não pode esperar. Para voltar, basta aparecer no próximo encontro.">Preciso de uma pausa</button>
+        </div>
+        <p id="resposta" class="destaque" aria-live="polite">A resposta aparece aqui.</p>
+      </article>
+      <article class="bloco" id="semana">
+        <h2>A semana inteira cabe em um encontro</h2>
+        <p class="destaque">O núcleo tem um único encontro fixo por semana: 30 minutos de reunião e, logo depois, 1h30 de oficina com todo mundo trabalhando junto. O resto se organiza em volta disso.</p><table class="tabela">
+          <thead><tr><th scope="col">Quando</th><th scope="col">O que acontece</th><th scope="col">Quem puxa</th><th scope="col">Tempo</th></tr></thead>
+          <tbody>
+            <tr><td data-r="Quando">Véspera</td><td data-r="O que acontece">A pauta pronta chega no Slack</td><td data-r="Quem puxa">Rotina</td><td data-r="Tempo">10&nbsp;min</td></tr>
+            <tr><td data-r="Quando">No dia</td><td data-r="O que acontece">Reunião com roteiro fixo</td><td data-r="Quem puxa">Rotina</td><td data-r="Tempo">30&nbsp;min</td></tr>
+            <tr><td data-r="Quando">Logo depois</td><td data-r="O que acontece">Oficina: cada pessoa faz a sua tarefa, no mesmo espaço. Aviso dez minutos antes do fim</td><td data-r="Quem puxa">Referência de cada projeto</td><td data-r="Tempo">1h30</td></tr>
+            <tr><td data-r="Quando">Sexta</td><td data-r="O que acontece">Resumo de três linhas no Slack</td><td data-r="Quem puxa">Rotina</td><td data-r="Tempo">5&nbsp;min</td></tr></tbody></table>
+        <h3>Horas de cada estudante</h3>
+        <p>Voluntários têm 8&nbsp;horas por semana. A bolsa do BioLuz pede 10&nbsp;horas, pelo Edital nº 44/2026.</p><div class="barras" role="img" aria-label="Voluntariado, 8&nbsp;horas: reunião 30 minutos, oficina 1 hora e 30, projeto 5&nbsp;horas, registro e estudo 1 hora. Bolsa BioLuz, 10&nbsp;horas: igual, com 7&nbsp;horas de projeto."><div class="linha"><strong>Voluntariado, 8&nbsp;h</strong><span class="b" style="width:80%"><i class="c1" style="flex:.5"></i><i class="c2" style="flex:1.5">Oficina</i><i class="c3" style="flex:5">Projeto, 5&nbsp;h</i><i class="c4" style="flex:1"></i></span></div><div class="linha"><strong>Bolsa BioLuz, 10&nbsp;h</strong><span class="b" style="width:100%"><i class="c1" style="flex:.5"></i><i class="c2" style="flex:1.5">Oficina</i><i class="c3" style="flex:7">Projeto, 7&nbsp;h</i><i class="c4" style="flex:1"></i></span></div></div>
+        <p class="nota">Primeiro bloco: reunião, 30&nbsp;min. Depois, oficina de 1h30. Último bloco: registro e estudo, 1&nbsp;h.</p>
+        <p>O que não deu tempo não acumula. Na reunião seguinte, o grupo escolhe de novo o que importa.</p>
+      </article>
+      <article class="bloco" id="pessoas">
+        <h2>Cada função tem uma pessoa e um limite</h2>
+        <p class="destaque">A coordenação faz só o que ninguém mais pode fazer: decidir prioridades, orientar e assinar. Lembrar, cobrar, anotar e arrumar são funções de outras pessoas.</p><table class="tabela">
+          <thead><tr><th scope="col">Função</th><th scope="col">Faz</th><th scope="col">Não faz</th><th scope="col">Tempo por semana</th></tr></thead>
+          <tbody>
+            <tr><td data-r="Função"><strong>Coordenação</strong></td><td data-r="Faz">Escolhe prioridades, orienta, assina, cuida de SUAP, CNPq e relatório anual</td><td data-r="Não faz">Não faz ata, não cobra tarefas, não controla empréstimos</td><td data-r="Tempo por semana">2h45</td></tr>
+            <tr><td data-r="Função"><strong>Rotina</strong></td><td data-r="Faz">Envia a pauta, conduz a reunião, pergunta como estão as tarefas, manda o resumo</td><td data-r="Não faz">Não decide prioridades nem resolve o problema dos outros</td><td data-r="Tempo por semana">1&nbsp;h</td></tr>
+            <tr><td data-r="Função"><strong>Apoio docente</strong></td><td data-r="Faz">Substitui a coordenação, supervisiona a oficina, orienta a parte técnica</td><td data-r="Não faz">Não assume a gestão do núcleo sozinho</td><td data-r="Tempo por semana">2&nbsp;h</td></tr>
+            <tr><td data-r="Função"><strong>Referência do projeto</strong></td><td data-r="Faz">Mantém o próximo passo claro e avisa quando trava</td><td data-r="Não faz">Não faz o trabalho de toda a equipe</td><td data-r="Tempo por semana">30&nbsp;min, dentro do projeto</td></tr>
+            <tr><td data-r="Função"><strong>Materiais</strong></td><td data-r="Faz">Atualiza o inventário, etiqueta, registra empréstimos</td><td data-r="Não faz">Não compra nem autoriza saída do campus</td><td data-r="Tempo por semana">30&nbsp;min</td></tr>
+            <tr><td data-r="Função"><strong>Registro e divulgação</strong></td><td data-r="Faz">Escreve a ata, guarda fotos e textos, prepara notícias para o site</td><td data-r="Não faz">Não publica imagem sem autorização</td><td data-r="Tempo por semana">30&nbsp;min</td></tr>
+            <tr><td data-r="Função"><strong>Acessibilidade e testes</strong></td><td data-r="Faz">Confere se os materiais são acessíveis e organiza testes com quem vai usar</td><td data-r="Não faz">Não testa no lugar das pessoas usuárias</td><td data-r="Tempo por semana">30&nbsp;min</td></tr></tbody></table>
+        <h3>Regras das funções</h3>
+        <ul>
+        <li><strong>Uma função por pessoa,</strong> além do projeto.</li>
+        <li><strong>Troca a cada semestre.</strong> Quem sai deixa uma página de passagem e acompanha a primeira semana de quem entra.</li>
+        <li><strong>Bolsista não faz apoio administrativo.</strong> O Edital nº 44/2026 proíbe pedir atividades sem vínculo com a pesquisa. No BioLuz, a bolsista cuida só do que é do projeto.</li>
+        <li><strong>Sempre há substituto.</strong> Se a coordenação faltar, o apoio docente assume. Se quem cuida da rotina faltar, outra pessoa docente lê o roteiro em voz alta.</li></ul>
+      </article>
+      <article class="bloco" id="reunioes">
+        <h2>As reuniões seguem sempre o mesmo roteiro</h2>
+        <p class="destaque">Mesmo dia, mesma hora, mesmo lugar, mesmas perguntas. Ninguém precisa preparar apresentação.</p>
+        <h3>Roteiro da reunião semanal</h3>
+        <ol class="roteiro">
+        <li><strong>3&nbsp;min</strong><span>Chegada em silêncio. Cada pessoa escreve na pauta o que fez e o que travou.</span></li>
+        <li><strong>10&nbsp;min</strong><span>Ronda dos projetos. Cada um responde: o que andou, qual é o próximo passo, o que travou.</span></li>
+        <li><strong>10&nbsp;min</strong><span>Destravar. No máximo dois problemas. O resto vira conversa separada.</span></li>
+        <li><strong>5&nbsp;min</strong><span>Leitura das decisões. Cada tarefa sai com uma pessoa e uma data.</span></li>
+        <li><strong>2&nbsp;min</strong><span>Fim. Confirmar o próximo encontro e abrir a oficina.</span></li></ol>
+        <ul>
+        <li>Acabou o tempo, acabou a reunião, mesmo com assunto pendente.</li>
+        <li>Dá para participar falando, escrevendo na pauta ou em Libras. Câmera e contato visual são opcionais.</li>
+        <li>Quem faltar escreve três linhas na pauta. Isso conta como participação.</li>
+        <li>Com duas pessoas, sendo uma docente, a reunião acontece.</li></ul>
+        <h3>Todos os tipos de reunião</h3><table class="tabela">
+          <thead><tr><th scope="col">Reunião</th><th scope="col">Quando</th><th scope="col">Duração</th><th scope="col">O que sai dela</th></tr></thead>
+          <tbody>
+            <tr><td data-r="Reunião">Semanal</td><td data-r="Quando">Toda semana</td><td data-r="Duração">30&nbsp;min</td><td data-r="O que sai dela">Tarefas com pessoa e data</td></tr>
+            <tr><td data-r="Reunião">Orientação por projeto</td><td data-r="Quando">A cada 15&nbsp;dias</td><td data-r="Duração">15&nbsp;min</td><td data-r="O que sai dela">Um próximo passo</td></tr>
+            <tr><td data-r="Reunião">Mensal</td><td data-r="Quando">Última semana do mês, no lugar da semanal</td><td data-r="Duração">45&nbsp;min</td><td data-r="O que sai dela">Projetos revistos, ideias avaliadas, SUAP atualizado</td></tr>
+            <tr><td data-r="Reunião">Geral</td><td data-r="Quando">Fevereiro e agosto</td><td data-r="Duração">1&nbsp;h</td><td data-r="O que sai dela">Ata obrigatória, funções trocadas, metas do semestre</td></tr>
+            <tr><td data-r="Reunião">Destrava</td><td data-r="Quando">Quando alguém pedir</td><td data-r="Duração">10&nbsp;min</td><td data-r="O que sai dela">Uma ação para fazer na hora</td></tr>
+            <tr><td data-r="Reunião">Extraordinária</td><td data-r="Quando">Só se não puder esperar</td><td data-r="Duração">30&nbsp;min</td><td data-r="O que sai dela">Ata. O aviso sai com 48&nbsp;horas e justificativa</td></tr></tbody></table>
+        <p class="nota">A <a href="https://ifbaiano.edu.br/portal/wp-content/uploads/2022/02/Resolucao-185.2022-com-anexo.pdf">Resolução 185/2022 do IF Baiano</a> exige ao menos uma reunião geral por semestre, com ata, e recomenda reuniões temáticas pelo menos a cada dois meses. As conversas por projeto já cumprem essa recomendação.</p>
+      </article>
+      <article class="bloco" id="projetos">
+        <h2>Um projeto só avança uma etapa por vez</h2>
+        <p class="destaque">Todo projeto passa pelas mesmas quatro etapas. Só se abre um projeto novo quando outro termina ou é pausado.</p>
+        <ol class="metas">
+        <li><strong>Ideia</strong><span>Uma frase guardada no Notion. Ninguém trabalha nela ainda.</span></li>
+        <li><strong>Teste pequeno</strong><span>A menor versão que prova que dá certo, em até quatro semanas.</span></li>
+        <li><strong>Construção</strong><span>A versão completa, com equipe, material e prazo.</span></li>
+        <li><strong>Uso e registro</strong><span>Teste com quem vai usar, correções, relatório e divulgação.</span></li></ol>
+        <p>Os projetos em andamento estão na página <a href="pesquisa.html">Pesquisa</a>.</p>
+        <h3>Limites que protegem o grupo</h3>
+        <ul>
+        <li>Quatro projetos ativos no núcleo, no máximo.</li>
+        <li>Um projeto por estudante.</li>
+        <li>Três tarefas abertas por pessoa. Para entrar a quarta, uma sai.</li>
+        <li>Toda tarefa tem um “pronto quando”. Chegou lá, está pronta, mesmo que dê para melhorar.</li>
+        <li>Ideia nova vai para a base Projetos, com a situação “Ideia”. Ela é lida na reunião mensal, e nenhuma se perde.</li></ul>
+      </article>
+      <article class="bloco" id="ferramentas">
+        <h2>A equipe só precisa de três lugares</h2>
+        <p class="destaque">Slack para conversar, Notion para saber o que fazer, Google Drive para guardar. As outras ferramentas aparecem só quando a tarefa pede.</p><table class="tabela">
+          <thead><tr><th scope="col">Ferramenta</th><th scope="col">Para quê</th><th scope="col">Regra única</th></tr></thead>
+          <tbody>
+            <tr><td data-r="Ferramenta"><strong>Slack</strong></td><td data-r="Para quê">Conversas e avisos</td><td data-r="Regra única">Cada projeto tem o seu canal. Aviso geral vai em #grupo-de-pesquisa</td></tr>
+            <tr><td data-r="Ferramenta"><strong>Notion</strong></td><td data-r="Para quê">Tarefas, decisões, equipe e inventário</td><td data-r="Regra única">Se não está em Tarefas, ninguém é cobrado</td></tr>
+            <tr><td data-r="Ferramenta"><strong>Google Drive</strong></td><td data-r="Para quê">Arquivos</td><td data-r="Regra única">Uma pasta por projeto</td></tr>
+            <tr><td data-r="Ferramenta">Google Agenda</td><td data-r="Para quê">Encontro fixo e prazos</td><td data-r="Regra única">Um convite recorrente, criado uma vez</td></tr>
+            <tr><td data-r="Ferramenta">GitHub</td><td data-r="Para quê">Código e site</td><td data-r="Regra única">Só para quem programa</td></tr>
+            <tr><td data-r="Ferramenta">SUAP</td><td data-r="Para quê">Projetos e relatórios oficiais</td><td data-r="Regra única">Só a coordenação, na semana da reunião mensal</td></tr>
+            <tr><td data-r="Ferramenta">E-mail</td><td data-r="Para quê">Campus, famílias e parceiros</td><td data-r="Regra única">Todo assunto oficial fica por escrito</td></tr></tbody></table>
+        <p><strong>O núcleo não usa WhatsApp.</strong> Quem precisa de resposta escreve no Slack. Assunto com a família vai por e-mail.</p>
+        <h3>Regras para não se perder</h3>
+        <ul>
+        <li><strong>Nome de arquivo:</strong> data, projeto e assunto, como em <code>2027-03-15_bioluz_medicoes</code>.</li>
+        <li><strong>Resposta no Slack:</strong> até dois dias úteis. Ninguém precisa responder à noite, no fim de semana ou nas férias.</li>
+        <li><strong>Decisão tomada no Slack</strong> é copiada para o Notion por quem tomou.</li>
+        <li><strong>Mensagem com pedido</strong> diz o que é, de quem precisa e até quando.</li></ul>
+        <p class="nota">Ferramenta nova só entra se substituir uma das que já existem.</p>
+      </article>
+      <article class="bloco" id="entrada">
+        <h2>Quem entra sabe o que fazer desde o primeiro dia</h2><table class="tabela">
+          <thead><tr><th scope="col">Quando</th><th scope="col">O que a pessoa nova faz</th><th scope="col">Quem acompanha</th></tr></thead>
+          <tbody>
+            <tr><td data-r="Quando">Antes de começar</td><td data-r="O que a pessoa nova faz">Assina o acordo de participação. Se tiver menos de 18 anos, a família assina junto</td><td data-r="Quem acompanha">Coordenação</td></tr>
+            <tr><td data-r="Quando">Dia 1</td><td data-r="O que a pessoa nova faz">Conhece o laboratório, as regras de segurança e a sua dupla. Entra no Slack e no Notion</td><td data-r="Quem acompanha">Rotina</td></tr>
+            <tr><td data-r="Quando">Semana 1</td><td data-r="O que a pessoa nova faz">Observa uma reunião e faz uma tarefa pequena, com a dupla ao lado</td><td data-r="Quem acompanha">Referência do projeto</td></tr>
+            <tr><td data-r="Quando">Semana 2</td><td data-r="O que a pessoa nova faz">Faz o treinamento dos equipamentos que vai usar e cria ou atualiza o Lattes</td><td data-r="Quem acompanha">Apoio docente</td></tr>
+            <tr><td data-r="Quando">Semana 4</td><td data-r="O que a pessoa nova faz">Conversa de 15 minutos: o que funciona, o que precisa mudar</td><td data-r="Quem acompanha">Coordenação</td></tr></tbody></table>
+        <h3>Preferências de trabalho</h3>
+        <p>No dia 1, cada pessoa responde, se quiser: prefiro receber orientação por escrito ou falada; o que me ajuda a começar; o que me atrapalha no ambiente. Ninguém precisa informar diagnóstico.</p>
+        <h3>Saída</h3>
+        <ul>
+        <li>A pessoa avisa por escrito. Não precisa explicar o motivo.</li>
+        <li>Deixa uma página de passagem: o que fez, onde está, qual é o próximo passo.</li>
+        <li>Devolve materiais e perde o acesso às pastas.</li>
+        <li>Recebe declaração de participação, conforme as regras do campus.</li>
+        <li>Se alguém some por duas semanas, quem cuida da rotina escreve. Se não houver resposta, a coordenação notifica. A resolução do IF Baiano dá 30&nbsp;dias para regularizar antes do desligamento.</li></ul>
+      </article>
+      <article class="bloco" id="laboratorio">
+        <h2>O espaço mostra onde cada coisa fica</h2>
+        <h3>Quatro áreas com etiqueta</h3><table class="tabela">
+          <thead><tr><th scope="col">Área</th><th scope="col">O que fica nela</th><th scope="col">Regra</th></tr></thead>
+          <tbody>
+            <tr><td data-r="Área">Vermelha</td><td data-r="O que fica nela">Solda, ferramentas de corte, impressora 3D</td><td data-r="Regra">Só com docente presente e treinamento feito</td></tr>
+            <tr><td data-r="Área">Azul</td><td data-r="O que fica nela">Eletrônica</td><td data-r="Regra">Tudo desligado da tomada antes de abrir</td></tr>
+            <tr><td data-r="Área">Verde</td><td data-r="O que fica nela">Plantas e células do BioLuz</td><td data-r="Regra">Não mover sem falar com a equipe</td></tr>
+            <tr><td data-r="Área">Amarela</td><td data-r="O que fica nela">Projetos em andamento, em caixas com nome</td><td data-r="Regra">Não desmontar o que não é seu</td></tr></tbody></table>
+        <h3>Cinco minutos finais</h3>
+        <ol>
+        <li>Escrever o bilhete de retomada do que ficou no meio.</li>
+        <li>Guardar na caixa do projeto.</li>
+        <li>Desligar ferro de solda, impressora e fontes.</li>
+        <li>Limpar a bancada.</li>
+        <li>Fechar janelas e armários.</li></ol>
+        <h3>Empréstimos</h3>
+        <ul>
+        <li>Dentro do campus: registrar no Inventário, com nome e data de devolução.</li>
+        <li>Fora do campus: só com autorização da coordenação e respeitando as regras de patrimônio.</li>
+        <li>Quebrou? Avise no mesmo dia. O objetivo é consertar, não achar culpado.</li>
+        <li>Conferência completa do inventário uma vez por ano, em dezembro.</li></ul>
+        <h3>Segurança</h3>
+        <ul>
+        <li>Estudante não trabalha com solda, corte ou energia elétrica sem supervisão de docente.</li>
+        <li>Ninguém abre fonte de alimentação ligada direto na tomada. A parte elétrica dos projetos é feita ou conferida por profissional habilitado.</li>
+        <li>Solda pede óculos, ventilação e cabelo preso. Na impressora 3D, não tocar no bico nem na mesa quentes.</li>
+        <li>Bateria inchada ou quente: afastar as pessoas e chamar docente.</li></ul>
+        <h3>Emergência: quem chamar, nesta ordem</h3>
+        <ol>
+        <li>Professor(a) responsável</li>
+        <li>CAE</li>
+        <li>SAMU, 192</li>
+        <li>Bombeiros, 193</li>
+        <li>Gestão do campus</li></ol>
+        <p class="nota">Estas regras não substituem as normas de segurança do campus.</p>
+      </article>
+      <article class="bloco" id="convivencia">
+        <h2>As regras de convivência estão escritas</h2>
+        <h3>Combinados</h3>
+        <ul>
+        <li>Pergunta repetida é bem-vinda. A resposta vai para o Notion.</li>
+        <li>Pedir ajuda no começo é melhor do que avisar no fim.</li>
+        <li>Crítica é sobre o trabalho, em particular e com uma sugestão.</li>
+        <li>Mudança de plano é avisada por escrito, com o motivo e o que muda na prática.</li>
+        <li>Fone de ouvido, pausa e sair para respirar são permitidos sem explicação.</li>
+        <li>Racismo, capacitismo, transfobia, assédio e humilhação não são tolerados. A coordenação encaminha pelos canais oficiais do IF Baiano, e a ouvidoria também recebe relatos.</li></ul>
+        <h3>Acessibilidade</h3>
+        <ul>
+        <li>Texto em linguagem simples, com título e tópicos.</li>
+        <li>Imagem com descrição e vídeo com legenda. Materiais em Libras são revisados por pessoa surda ou intérprete.</li>
+        <li>Nada para pessoas com deficiência fica pronto sem ser testado por elas.</li></ul>
+        <h3>Dados pessoais e imagem</h3>
+        <ul>
+        <li>Laudos, documentos, autodeclarações e contatos ficam só na pasta da coordenação, sem cópia no Slack ou no Notion.</li>
+        <li>Foto ou vídeo de estudante só com autorização escrita. Para menores de idade, também da família.</li>
+        <li>Para dados de adolescentes, vale sempre o melhor interesse deles, como orienta a <a href="https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-divulga-enunciado-sobre-o-tratamento-de-dados-pessoais-de-criancas-e-adolescentes">ANPD</a>.</li></ul>
+        <h3>Autoria</h3>
+        <ul>
+        <li>Quem contribuiu de verdade com a ideia, os dados, a construção ou o texto é autor.</li>
+        <li>A lista de autores é combinada antes de escrever e revista antes de enviar.</li>
+        <li>Toda publicação cita o IF Baiano e quem financiou o projeto.</li></ul>
+      </article>
+      <article class="bloco" id="ano">
+        <h2>O ano já está distribuído</h2><table class="tabela">
+          <thead><tr><th scope="col">Mês de 2027</th><th scope="col">O que o núcleo faz</th><th scope="col">Obrigação formal</th></tr></thead>
+          <tbody>
+            <tr><td data-r="Mês de 2027">Janeiro</td><td data-r="O que o núcleo faz">Primeira reunião e inventário</td><td data-r="Obrigação formal">SUAP do BioLuz</td></tr>
+            <tr><td data-r="Mês de 2027">Fevereiro</td><td data-r="O que o núcleo faz">Entrada de estudantes e divisão das funções</td><td data-r="Obrigação formal">Reunião geral com ata. Lattes atualizado</td></tr>
+            <tr><td data-r="Mês de 2027">Março e abril</td><td data-r="O que o núcleo faz">Testes pequenos dos projetos</td><td data-r="Obrigação formal">SUAP do BioLuz, todo mês</td></tr>
+            <tr><td data-r="Mês de 2027">Maio</td><td data-r="O que o núcleo faz">Montagem dos protótipos. BioLuz no canteiro</td><td data-r="Obrigação formal">SUAP do BioLuz</td></tr>
+            <tr><td data-r="Mês de 2027">Junho e julho</td><td data-r="O que o núcleo faz">Testes com pessoas usuárias, correções e apresentação</td><td data-r="Obrigação formal">Declarações de participação</td></tr>
+            <tr><td data-r="Mês de 2027">Agosto</td><td data-r="O que o núcleo faz">Troca de funções. Encerramento do BioLuz</td><td data-r="Obrigação formal">Reunião geral com ata. Lattes atualizado</td></tr>
+            <tr><td data-r="Mês de 2027">Setembro</td><td data-r="O que o núcleo faz">Prestação de contas do BioLuz</td><td data-r="Obrigação formal">Até 30 de setembro, no SUAP</td></tr>
+            <tr><td data-r="Mês de 2027">Outubro e novembro</td><td data-r="O que o núcleo faz">Eventos, artigos e oficinas</td><td data-r="Obrigação formal">CEPEX, na data que a PROPES divulgar</td></tr>
+            <tr><td data-r="Mês de 2027">Dezembro</td><td data-r="O que o núcleo faz">Conferência do inventário e encerramento</td><td data-r="Obrigação formal">Relatório anual do grupo</td></tr></tbody></table>
+      </article>
+      <article class="bloco" id="se-entao">
+        <h2>Para cada imprevisto já existe uma resposta</h2><table class="tabela">
+          <thead><tr><th scope="col">Se…</th><th scope="col">Então…</th><th scope="col">Quem age</th></tr></thead>
+          <tbody>
+            <tr><td data-r="Se…">A coordenação não puder ir</td><td data-r="Então…">A reunião acontece com o apoio docente</td><td data-r="Quem age">Rotina</td></tr>
+            <tr><td data-r="Se…">O grupo passar duas semanas parado</td><td data-r="Então…">Reunião de 30&nbsp;min só para escolher um passo por projeto. O atrasado é apagado ou refeito</td><td data-r="Quem age">Rotina</td></tr>
+            <tr><td data-r="Se…">Uma tarefa atrasar duas vezes</td><td data-r="Então…">Dividir ao meio, trocar a pessoa ou cancelar</td><td data-r="Quem age">Referência do projeto</td></tr>
+            <tr><td data-r="Se…">Alguém não conseguir começar</td><td data-r="Então…">Marcar 10 minutos com a dupla e fazer juntos o primeiro pedaço</td><td data-r="Quem age">Dupla</td></tr>
+            <tr><td data-r="Se…">Surgir uma ideia ótima</td><td data-r="Então…">Escrever uma frase no Notion, em Projetos, como “Ideia”, e voltar ao que estava fazendo</td><td data-r="Quem age">Quem teve a ideia</td></tr>
+            <tr><td data-r="Se…">O plano mudar de repente</td><td data-r="Então…">Escrever o que mudou, o que continua igual e o próximo passo</td><td data-r="Quem age">Coordenação</td></tr>
+            <tr><td data-r="Se…">Faltar material</td><td data-r="Então…">Registrar no Notion e seguir com outra tarefa. A compra é decidida na reunião mensal</td><td data-r="Quem age">Materiais</td></tr>
+            <tr><td data-r="Se…">Houver conflito</td><td data-r="Então…">Conversa separada com cada pessoa e depois juntas, com um combinado por escrito</td><td data-r="Quem age">Coordenação ou apoio docente</td></tr>
+            <tr><td data-r="Se…">Alguém pedir algo de fora do núcleo</td><td data-r="Então…">Responder: “Levo para a reunião mensal e respondo depois”</td><td data-r="Quem age">Quem recebeu</td></tr>
+            <tr><td data-r="Se…">Sair um edital</td><td data-r="Então…">Guardar o link e decidir em dez minutos na reunião: sim, não ou próximo ano</td><td data-r="Quem age">Coordenação</td></tr>
+            <tr><td data-r="Se…">Alguém se machucar</td><td data-r="Então…">Parar tudo e chamar, nesta ordem: professor(a) responsável, CAE, SAMU (192), Bombeiros (193) e gestão do campus</td><td data-r="Quem age">Quem estiver perto</td></tr></tbody></table>
+        <h3>Pausa</h3>
+        <p>Quem precisa parar por um tempo escreve <strong>pausa</strong> no Slack, sem explicar o motivo. Outra pessoa da equipe assume o que não pode esperar. Para voltar, basta aparecer no próximo encontro.</p>
+      </article>
+      <article class="bloco" id="trava">
+        <h2>O manual cuida dos pontos em que o trabalho costuma travar</h2>
+        <p class="destaque">As regras foram pensadas para que qualquer pessoa da equipe consiga começar, parar e voltar sem se perder.</p><table class="tabela">
+          <thead><tr><th scope="col">Onde trava</th><th scope="col">O que o manual já resolve</th></tr></thead>
+          <tbody>
+            <tr><td data-r="Onde trava">Começar, mesmo sabendo o que fazer</td><td data-r="O que o manual já resolve">Outra pessoa abre a reunião, e a oficina junta todo mundo no mesmo horário. O primeiro passo é sempre pequeno</td></tr>
+            <tr><td data-r="Onde trava">Parar, trocar de tarefa ou voltar depois</td><td data-r="O que o manual já resolve">Aviso dez minutos antes do fim e bilhete de retomada</td></tr>
+            <tr><td data-r="Onde trava">Escolher entre muitas opções</td><td data-r="O que o manual já resolve">Uma prioridade por projeto. Na dúvida, vale a resposta deste manual</td></tr>
+            <tr><td data-r="Onde trava">Lembrar de prazos e combinados</td><td data-r="O que o manual já resolve">A memória fica no Notion e com quem cuida da rotina, não na cabeça de alguém</td></tr>
+            <tr><td data-r="Onde trava">Perceber o tempo passar</td><td data-r="O que o manual já resolve">Horário fixo, blocos com duração e reunião que termina na hora</td></tr>
+            <tr><td data-r="Onde trava">Lidar com mudança de última hora</td><td data-r="O que o manual já resolve">Aviso por escrito, com o que muda e o que continua igual</td></tr>
+            <tr><td data-r="Onde trava">Aguentar barulho, conversa e reunião longa</td><td data-r="O que o manual já resolve">Começo em silêncio, participação por escrito, pausa livre</td></tr>
+            <tr><td data-r="Onde trava">Querer abrir mais um projeto</td><td data-r="O que o manual já resolve">Lista de ideias protegida e limite de quatro projetos</td></tr>
+            <tr><td data-r="Onde trava">Achar que nunca está bom</td><td data-r="O que o manual já resolve">O “pronto quando” é escrito antes de começar</td></tr>
+            <tr><td data-r="Onde trava">Voltar depois de uma pausa longa</td><td data-r="O que o manual já resolve">Nada acumula. Para voltar, basta aparecer no próximo encontro</td></tr></tbody></table>
+      </article>
+      <article class="bloco" id="obrigacoes">
+        <h2>O que as normas exigem do núcleo</h2>
+        <p class="destaque">O que está nesta tabela vem da resolução de grupos de pesquisa ou do edital do BioLuz. Todo o resto do manual pode ser mudado pelo grupo.</p><table class="tabela">
+          <thead><tr><th scope="col">Obrigação</th><th scope="col">Prazo</th><th scope="col">Fonte</th></tr></thead>
+          <tbody>
+            <tr><td data-r="Obrigação">Atualizar as etapas do BioLuz no SUAP</td><td data-r="Prazo">Nunca passar de 60&nbsp;dias. Aqui, todo mês</td><td data-r="Fonte">Edital 44/2026, item 16.3</td></tr>
+            <tr><td data-r="Obrigação">Prestar contas do BioLuz no SUAP</td><td data-r="Prazo">Até um mês após 31/08/2027</td><td data-r="Fonte">Edital 44/2026, item 16.1</td></tr>
+            <tr><td data-r="Obrigação">Apresentar o BioLuz no CEPEX</td><td data-r="Prazo">Quando a PROPES divulgar</td><td data-r="Fonte">Edital 44/2026, item 15.2</td></tr>
+            <tr><td data-r="Obrigação">Incluir bolsista e voluntários do BioLuz no grupo de pesquisa</td><td data-r="Prazo">Ao entrar</td><td data-r="Fonte">Edital 44/2026, item 15.6</td></tr>
+            <tr><td data-r="Obrigação">Termo de sigilo dos voluntários do BioLuz</td><td data-r="Prazo">Ao entrar</td><td data-r="Fonte">Edital 44/2026, item 15.7</td></tr>
+            <tr><td data-r="Obrigação">Reunião geral com ata</td><td data-r="Prazo">Ao menos uma por semestre</td><td data-r="Fonte">Resolução 185/2022, art. 8º</td></tr>
+            <tr><td data-r="Obrigação">Atualizar o Lattes de todos os membros</td><td data-r="Prazo">A cada semestre</td><td data-r="Fonte">Resolução 185/2022, art. 6º</td></tr>
+            <tr><td data-r="Obrigação">Relatório anual do grupo, no processo do SUAP</td><td data-r="Prazo">Uma vez por ano</td><td data-r="Fonte">Resolução 185/2022, arts. 5º e 19</td></tr>
+            <tr><td data-r="Obrigação">Manter um projeto cadastrado na COPES</td><td data-r="Prazo">Sempre</td><td data-r="Fonte">Resolução 185/2022, art. 18</td></tr>
+            <tr><td data-r="Obrigação">Ter de 2 a 10 pesquisadores, e cada estudante em um só grupo</td><td data-r="Prazo">Sempre</td><td data-r="Fonte">Resolução 185/2022, art. 5º</td></tr></tbody></table>
+        <p class="nota">Consultas: <a href="https://concurso.ifbaiano.edu.br/portal/bolsa-junior-pibic-marco-2026/wp-content/uploads/sites/1317/2026/03/Edital-no-44-de-11-de-marco-de-2026.pdf">Edital nº 44/2026</a> e <a href="https://ifbaiano.edu.br/portal/wp-content/uploads/2022/02/Resolucao-185.2022-com-anexo.pdf">Resolução 185/2022</a>. Em caso de dúvida, a COPES do campus confirma.</p>
+      </article>
+      <article class="bloco" id="modelos">
+        <h2>Textos prontos para copiar</h2>
+        <article class="modelo" id="m-pauta">
+        <h3>Mensagem da véspera</h3>
+        <p>Quem cuida da rotina envia em #grupo-de-pesquisa.</p><pre tabindex="0">Amanhã, [hora], [lugar]: reunião de 30 minutos e oficina.
+Escreva aqui, em uma linha cada:
+1. O que andou
+2. Próximo passo
+3. O que travou (ou &quot;nada&quot;)
+Quem não puder ir participa respondendo aqui.</pre><button type="button" class="botao escuro copiar">Copiar texto</button></article>
+        <article class="modelo" id="m-ata">
+        <h3>Ata curta</h3>
+        <p>Serve para a semanal e para a geral.</p><pre tabindex="0">Data:            Presentes:
+Decidimos:
+1.
+2.
+Tarefas (o quê / quem / até quando):
+1.
+2.
+Próximo encontro:</pre><button type="button" class="botao escuro copiar">Copiar texto</button></article>
+        <article class="modelo" id="m-ficha">
+        <h3>Ficha do projeto</h3>
+        <p>Uma página por projeto, no Notion.</p><pre tabindex="0">Projeto:
+Para quem é:
+O problema, em uma frase:
+Vai estar funcionando quando:
+Menor teste possível:
+Referência do projeto:
+Já temos:
+Falta:
+Próximo passo (uma ação, uma pessoa, uma data):</pre><button type="button" class="botao escuro copiar">Copiar texto</button></article>
+        <article class="modelo" id="m-bilhete">
+        <h3>Bilhete de retomada</h3>
+        <p>Escrito antes de parar, preso na caixa ou na tarefa.</p><pre tabindex="0">Parei em:
+A próxima ação é:
+Preciso de:
+Cuidado com:
+Data e nome:</pre><button type="button" class="botao escuro copiar">Copiar texto</button></article>
+        <article class="modelo" id="m-emprestimo">
+        <h3>Registro de empréstimo</h3>
+        <p>Para a saída de qualquer material.</p><pre tabindex="0">Item e etiqueta:
+Quem leva:
+Para quê:
+Saída em:            Devolver até:
+Estado na saída:
+Autorizado por:
+Devolvido em:        Estado na volta:</pre><button type="button" class="botao escuro copiar">Copiar texto</button></article>
+        <article class="modelo" id="m-devolutiva">
+        <h3>Conversa de acompanhamento</h3>
+        <p>Quinze minutos, na semana 4 e no fim do semestre.</p><pre tabindex="0">O que você fez bem:
+Uma coisa para melhorar, com exemplo:
+O que está te atrapalhando:
+O que eu vou fazer para ajudar:
+O próximo passo combinado:</pre><button type="button" class="botao escuro copiar">Copiar texto</button></article>
+      </article>
+      <article class="bloco" id="referencias">
+        <h2>O que aprendemos com outros laboratórios</h2><table class="tabela">
+          <thead><tr><th scope="col">Onde</th><th scope="col">Como funciona lá</th><th scope="col">O que trouxemos</th></tr></thead>
+          <tbody>
+            <tr><td data-r="Onde"><a href="https://ifbaiano.edu.br/portal/wp-content/uploads/2022/02/Resolucao-185.2022-com-anexo.pdf">IF Baiano, Resolução 185/2022</a></td><td data-r="Como funciona lá">Até duas lideranças, reuniões com ata, relatório anual</td><td data-r="O que trouxemos">As obrigações formais</td></tr>
+            <tr><td data-r="Onde"><a href="https://ifrs.edu.br/caxias/wp-content/uploads/sites/8/2026/04/Instrucao-Normativa-no-02-Regulamento-de-Funcionamento-do-Laboratoria-de-Robotica-RoboLab-do-Campus-Caxias-do-Sul-do-IFRS.pdf">IFRS Caxias do Sul, RoboLab</a></td><td data-r="Como funciona lá">Coordenação, adjunto, técnicos, bolsistas e voluntários. Revisão da bancada ao fim do dia e conferência anual do estoque</td><td data-r="O que trouxemos">Os cinco minutos finais e o inventário de dezembro</td></tr>
+            <tr><td data-r="Onde"><a href="https://ifrs.edu.br/ibiruba/wp-content/uploads/sites/4/2026/02/Regulamento-Interno-LITEC-Laboratorio-de-Inovacao-em-Tecnologia-Educacao-e-Computacao.pdf">IFRS Ibirubá, LITEC</a></td><td data-r="Como funciona lá">Equipe gestora com estudante e reunião mensal. Toda atividade tem supervisão</td><td data-r="O que trouxemos">Reunião mensal e supervisão obrigatória</td></tr>
+            <tr><td data-r="Onde"><a href="https://ifsc.edu.br/documents/d/campus-itajai/52_2022-aprova-reg-int-ifmaker">IFSC Itajaí, IFMaker</a></td><td data-r="Como funciona lá">Responsáveis separados para infraestrutura, materiais, projetos e divulgação</td><td data-r="O que trouxemos">Uma função por pessoa</td></tr>
+            <tr><td data-r="Onde"><a href="https://www2.ifal.edu.br/o-ifal/pesquisa-pos-graduacao-e-inovacao/legislacao-e-normas/arquivos/Resoluon177_2024CS_IFALAprovaoRegulamentoGeraldosGruposdePesquisa.pdf">Ifal, Resolução 177/2024</a></td><td data-r="Como funciona lá">Autoavaliação anual e objetivos para 12 meses</td><td data-r="O que trouxemos">Metas na reunião geral</td></tr>
+            <tr><td data-r="Onde"><a href="https://larsis.unb.br/wp-content/uploads/2024/12/regimento_interno_LARSIS.pdf">UnB, LARSIS</a></td><td data-r="Como funciona lá">Estudante só opera equipamento depois de avaliado. Coautoria combinada antes</td><td data-r="O que trouxemos">Treinamento antes do uso e autoria combinada</td></tr>
+            <tr><td data-r="Onde"><a href="https://www.win.ox.ac.uk/training/lab-handbooks">Universidade de Oxford</a></td><td data-r="Como funciona lá">Manual do grupo com funções, expectativas e cultura</td><td data-r="O que trouxemos">Este manual</td></tr></tbody></table>
+        <p>O roteiro de reunião e a regra de pausa não vieram desses documentos. Foram criados para o N.A.R.A.</p>
+        <h3>Como este manual muda</h3>
+        <p>Ele é revisto nas reuniões gerais de fevereiro e agosto. Regra que ninguém usou em seis meses sai do texto. Versão de 22 de dezembro de 2026.</p>
+      </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="contato simples">
+  <span id="rodape" class="sr-only">Rodapé</span>
+  <p class="rodape-fim">N.A.R.A. · <a href="https://www.ifbaiano.edu.br/unidades/alagoinhas/">IF Baiano, campus Alagoinhas</a> · <a href="acessibilidade.html">Acessibilidade</a> · <a href="index.html">Voltar ao início</a></p>
+</footer>
+<script src="a11y.js"></script>
+<script src="funcionamento.js"></script>
+</body>
+</html>
