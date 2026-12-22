@@ -6,21 +6,26 @@
 <title>Pesquisa · N.A.R.A.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;1,400&family=Raleway:wght@800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topo interno">
   <div class="menu">
+    <a class="marca" href="index.html">
+      <img src="img/selo.png" alt="" width="64" height="64">
+      <span><strong>N.A.R.A.</strong><small>IF Baiano · Alagoinhas</small></span>
+    </a>
     <nav id="menu" aria-label="Menu principal">
       <a href="index.html">Início</a>
       <a href="disciplinas.html">Disciplinas</a>
-      <a href="pesquisa.html">Pesquisa</a>
+      <a href="pesquisa.html" aria-current="page">Pesquisa</a>
       <a href="adaptacoes.html">Adaptações</a>
     </nav>
   </div>
-  <div class="pilula">
+  <div class="container abertura">
     <h1>Pesquisa</h1>
+    <div class="faixa-cores" aria-hidden="true"></div>
     <p class="subtitulo">Projetos de pesquisa em andamento</p>
   </div>
 </header>
@@ -29,14 +34,14 @@
     <div class="container">
       <article id="bioluz">
         <div class="projeto-destaque">
-          <div class="selo-proj" aria-hidden="true">BioLuz</div>
+          <div class="petala verde selo-proj"><img src="img/icones/bioluz.svg" alt=""></div>
           <div>
             <ul class="etiquetas">
               <li>Edital nº 44, de 11/03/2026 · Pesquisa IF Baiano</li>
               <li>01/09/2026 a 31/08/2027</li>
               <li>Bolsa PIBIC-EM / CNPq</li>
             </ul>
-            <h2 style="margin:0 0 .6rem">BioLuz</h2>
+            <h2>BioLuz</h2>
             <p>O BioLuz investiga como aproveitar a energia elétrica gerada pela atividade de microrganismos no solo ao redor das raízes das plantas (células de combustível microbianas com plantas) para alimentar um pequeno circuito que acende um LED. Além do experimento biológico e eletrônico, os estudantes registram dados ao longo de meses e aplicam análise de dados e aprendizado de máquina para prever a tensão gerada.</p>
             <p><strong>Coordenação:</strong> Profa. Nara Strappa Facchinetti Doria</p>
           </div>
@@ -67,7 +72,7 @@
           <h3>Equipe do projeto</h3>
           <!-- EDITAR: nomes da equipe do BioLuz -->
           <p>Profa. Nara Strappa Facchinetti Doria (coordenadora) · Nome do(a) estudante (bolsista PIBIC-EM)</p>
-          <h3 style="margin-top:1.6rem">Referências</h3>
+          <h3>Referências</h3>
           <ul>
             <li>Tapia et al., <em>Sensors</em>, 2018. <a href="https://doi.org/10.3390/s18010071">doi.org/10.3390/s18010071</a></li>
             <li>Estudo com espinafre-d'água, <em>Journal of Bioscience and Bioengineering</em>, 2024. <a href="https://doi.org/10.1016/j.jbiosc.2024.08.007">doi.org/10.1016/j.jbiosc.2024.08.007</a></li>
@@ -77,9 +82,9 @@
     </div>
   </section>
 </main>
-<footer class="contato">
+<footer class="contato simples">
   <span id="rodape" class="sr-only">Rodapé</span>
-  <p class="rodape-fim" style="padding-top:1.5rem">N.A.R.A. · IF Baiano, campus Alagoinhas · <a href="acessibilidade.html">Acessibilidade</a> · <a href="index.html">Voltar ao início</a></p>
+  <p class="rodape-fim">N.A.R.A. · IF Baiano, campus Alagoinhas · <a href="acessibilidade.html">Acessibilidade</a> · <a href="index.html">Voltar ao início</a></p>
 </footer>
 <script src="a11y.js"></script>
 </body>

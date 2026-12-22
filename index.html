@@ -4,17 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>N.A.R.A. · Núcleo de Aprendizagem em Robótica e Acessibilidade</title>
-<meta name="claude:search" content="Site do núcleo N.A.R.A., com materiais de aula, projetos de pesquisa, equipe e materiais adaptados. Layout em índigo e azul-claro com cartões de conteúdo, seção de projeto em destaque e rodapé de contato. Site institucional de núcleo de ensino e pesquisa.">
+<meta name="claude:search" content="Site do núcleo N.A.R.A., com materiais de aula, projetos de pesquisa, equipe e materiais adaptados. Layout flat em azul-marinho com pétalas em vermelho, azul, verde e amarelo, cartões de conteúdo, seção de projeto em destaque e rodapé de contato. Site institucional de núcleo de ensino e pesquisa.">
 <meta name="description" content="Materiais de aula, pesquisa e materiais adaptados do N.A.R.A., IF Baiano campus Alagoinhas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;1,400&family=Raleway:wght@800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="topo">
   <div class="menu">
+    <a class="marca" href="index.html">
+      <img src="img/selo.png" alt="" width="64" height="64">
+      <span><strong>N.A.R.A.</strong><small>IF Baiano · Alagoinhas</small></span>
+    </a>
     <nav id="menu" aria-label="Menu principal">
       <a href="#conteudos">Conteúdos</a>
       <a href="#sobre">Sobre</a>
@@ -25,12 +29,17 @@
       <a href="#contato">Contato</a>
     </nav>
   </div>
-  <div class="pilula">
-    <h1>N.A.R.A.</h1>
-    <p class="subtitulo">Núcleo de Aprendizagem em Robótica e Acessibilidade</p>
+  <div class="container heroi">
+    <div class="chamada">
+      <p class="pilula">Cursos técnicos integrados em informática</p>
+      <h1><span class="c-vermelho">Núcleo</span> de <span class="c-azul">Aprendizagem</span> em <span class="c-verde">Robótica</span> e <span class="c-amarelo">Acessibilidade</span></h1>
+      <div class="faixa-cores" aria-hidden="true"></div>
+      <p class="subtitulo">Materiais de aula, projetos de pesquisa e recursos adaptados para que todos os estudantes possam aprender com autonomia.</p>
+      <a class="botao" href="#conteudos">Ver conteúdos</a>
+    </div>
+    <!-- EDITAR: para usar fotos do núcleo, troque img/topo-pessoas.webp por outra imagem quadrada -->
+    <div class="pessoas"><img src="img/topo-pessoas.webp" width="1050" height="1050" alt="Quatro pessoas sorrindo, com fones, mochila e livros, sobre formas coloridas em vermelho, azul, verde e amarelo" fetchpriority="high"></div>
   </div>
-  <div class="circulo"><img src="img/topo.jpg" alt="Tela com código de programação"></div>
-  <div class="selo"><img src="img/selo.png" alt="Selo do N.A.R.A., Núcleo de Aprendizagem em Robótica e Acessibilidade"></div>
 </header>
 
 <main id="conteudo">
@@ -38,28 +47,28 @@
     <div class="container">
       <h2 class="centro">Conteúdos</h2>
       <div class="cards">
-        <article class="card">
+        <article class="card vermelho">
           <div class="img"><img src="img/disciplinas.jpg" alt=""></div>
           <div class="corpo">
             <h3>Disciplinas</h3>
             <p>Materiais de aula e outras informações</p>
-            <a class="botao-link" href="disciplinas.html">ACESSE AQUI &raquo;</a>
+            <a class="botao-link" href="disciplinas.html">Acesse aqui &raquo;</a>
           </div>
         </article>
-        <article class="card">
+        <article class="card azul">
           <div class="img"><img src="img/pesquisa.jpg" alt=""></div>
           <div class="corpo">
             <h3>Pesquisa</h3>
             <p>Projetos de pesquisa em andamento</p>
-            <a class="botao-link" href="pesquisa.html">ACESSE AQUI &raquo;</a>
+            <a class="botao-link" href="pesquisa.html">Acesse aqui &raquo;</a>
           </div>
         </article>
-        <article class="card">
+        <article class="card verde">
           <div class="img"><img src="img/adaptacoes.jpg" alt=""></div>
           <div class="corpo">
             <h3>Adaptações</h3>
             <p>Materiais adaptados para estudantes com necessidades específicas</p>
-            <a class="botao-link" href="adaptacoes.html">ACESSE AQUI &raquo;</a>
+            <a class="botao-link" href="adaptacoes.html">Acesse aqui &raquo;</a>
           </div>
         </article>
       </div>
@@ -69,7 +78,7 @@
   <section id="sobre" class="sobre">
     <div class="container">
       <div class="duas-col">
-        <div class="foto-arred"><img src="img/sobre1.jpg" alt=""></div>
+        <div class="foto-petala azul"><img src="img/sobre1.jpg" alt=""></div>
         <div>
           <h2>Sobre o núcleo</h2>
           <!-- EDITAR: texto de apresentação do núcleo -->
@@ -83,7 +92,7 @@
           <p>Robótica e acessibilidade caminham juntas: tecnologia para ensinar, e ensino que alcança todo mundo. O núcleo também é um espaço aberto para estudantes que queiram participar de pesquisa e extensão.</p>
           <p class="citacao">“Aprender ao longo da vida é essencial. A gente aprende para fazer melhor o que faz.”</p>
         </div>
-        <div class="foto-arred"><img src="img/sobre2.jpg" alt=""></div>
+        <div class="foto-petala amarelo dir"><img src="img/sobre2.jpg" alt=""></div>
       </div>
     </div>
   </section>
@@ -92,17 +101,17 @@
     <div class="container">
       <h2 class="centro">Projetos de pesquisa</h2>
       <article class="projeto-destaque">
-        <div class="selo-proj" aria-hidden="true">BioLuz</div>
+        <div class="petala verde selo-proj"><img src="img/icones/bioluz.svg" alt=""></div>
         <div>
           <ul class="etiquetas">
             <li>Edital nº 44/2026 · IF Baiano</li>
             <li>set/2026 a ago/2027</li>
             <li>PIBIC-EM / CNPq</li>
           </ul>
-          <h3 style="font-size:2rem;margin:0 0 .6rem">BioLuz</h3>
+          <h3>BioLuz</h3>
           <p>Energia gerada por plantas e microrganismos do solo para acender um LED. O projeto estuda células de combustível microbianas com plantas, mede e registra a tensão produzida ao longo do tempo e usa análise de dados e aprendizado de máquina para prever o seu comportamento.</p>
           <p><strong>Coordenação:</strong> Profa. Nara Strappa Facchinetti Doria</p>
-          <a class="botao escuro" href="pesquisa.html#bioluz">Conheça o projeto</a>
+          <a class="botao" href="pesquisa.html#bioluz">Conheça o projeto</a>
         </div>
       </article>
     </div>
@@ -144,7 +153,7 @@
   <section id="novidades">
     <div class="container">
       <div class="nov-grid">
-        <div class="foto-arred"><img src="img/novidades.jpg" alt=""></div>
+        <div class="foto-petala verde"><img src="img/novidades.jpg" alt=""></div>
         <div class="novidades">
           <h2>Novidades</h2>
           <!-- EDITAR: avisos, eventos, oficinas -->
@@ -164,12 +173,12 @@
       <h2 class="centro">Links úteis</h2>
       <!-- EDITAR: troque os href="#" pelos links reais -->
       <div class="links">
-        <a class="link-item" href="#"><div class="mini"><img src="img/link1.jpg" alt=""></div><div><strong>Calendário acadêmico</strong><span>Acessar &rsaquo;</span></div></a>
-        <a class="link-item" href="#"><div class="mini"><img src="img/link2.jpg" alt=""></div><div><strong>Cursos curtos</strong><span>Acessar &rsaquo;</span></div></a>
-        <a class="link-item" href="#"><div class="mini"><img src="img/link3.jpg" alt=""></div><div><strong>Gravações de aulas</strong><span>Acessar &rsaquo;</span></div></a>
-        <a class="link-item" href="#"><div class="mini"><img src="img/link4.jpg" alt=""></div><div><strong>Oficinas</strong><span>Acessar &rsaquo;</span></div></a>
-        <a class="link-item" href="#"><div class="mini"><img src="img/link5.jpg" alt=""></div><div><strong>Eventos</strong><span>Acessar &rsaquo;</span></div></a>
-        <a class="link-item" href="https://www.ifbaiano.edu.br/unidades/alagoinhas/"><div class="mini"><img src="img/link6.jpg" alt=""></div><div><strong>IF Baiano Alagoinhas</strong><span>Acessar &rsaquo;</span></div></a>
+        <a class="link-item" href="#"><div class="petala vermelho"><img src="img/icones/calendario-claro.svg" alt=""></div><div><strong>Calendário acadêmico</strong><span>Acessar &rsaquo;</span></div></a>
+        <a class="link-item" href="#"><div class="petala azul"><img src="img/icones/estudantes.svg" alt=""></div><div><strong>Cursos curtos</strong><span>Acessar &rsaquo;</span></div></a>
+        <a class="link-item" href="#"><div class="petala verde"><img src="img/icones/videoaula.svg" alt=""></div><div><strong>Gravações de aulas</strong><span>Acessar &rsaquo;</span></div></a>
+        <a class="link-item" href="#"><div class="petala amarelo"><img src="img/icones/atividades.svg" alt=""></div><div><strong>Oficinas</strong><span>Acessar &rsaquo;</span></div></a>
+        <a class="link-item" href="#"><div class="petala vermelho"><img src="img/icones/novidades-claro.svg" alt=""></div><div><strong>Eventos</strong><span>Acessar &rsaquo;</span></div></a>
+        <a class="link-item" href="https://www.ifbaiano.edu.br/unidades/alagoinhas/"><div class="petala azul"><img src="img/icones/campus.svg" alt=""></div><div><strong>IF Baiano Alagoinhas</strong><span>Acessar &rsaquo;</span></div></a>
       </div>
     </div>
   </section>
@@ -177,16 +186,19 @@
 
 <footer id="contato" class="contato">
   <span id="rodape" class="sr-only">Rodapé</span>
-  <div class="foto-larga"><img src="img/rodape.jpg" alt=""></div>
   <div class="container faixa">
-    <h2>Sugestões? Dúvidas?</h2>
-    <div class="botoes">
-      <!-- EDITAR: link do formulário e e-mail de contato -->
-      <a class="botao" href="#">Preencha o formulário</a>
-      <a class="botao" href="mailto:CONTATO@EXEMPLO.COM">Envie um e-mail</a>
+    <div>
+      <h2>Sugestões? Dúvidas?</h2>
+      <div class="faixa-cores" aria-hidden="true"></div>
+      <div class="botoes">
+        <!-- EDITAR: link do formulário e e-mail de contato -->
+        <a class="botao" href="#">Preencha o formulário</a>
+        <a class="botao vazado" href="mailto:CONTATO@EXEMPLO.COM">Envie um e-mail</a>
+      </div>
     </div>
+    <div class="foto-petala vermelho"><img src="img/rodape.jpg" alt=""></div>
   </div>
-  <p class="rodape-fim">N.A.R.A. · IF Baiano, campus Alagoinhas · <a href="acessibilidade.html">Acessibilidade</a></p>
+  <p class="rodape-fim">N.A.R.A. · IF Baiano, campus Alagoinhas · <a href="acessibilidade.html">Acessibilidade</a> · Fotos do topo e modelo visual: <a href="https://www.freepik.com">Freepik</a></p>
 </footer>
 <script src="a11y.js"></script>
 </body>

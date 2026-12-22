@@ -10,8 +10,8 @@ Site estático (HTML + CSS, sem build), publicado pelo GitHub Pages.
 - `disciplinas.html` · Sistemas Operacionais, Programação I, Desenvolvimento de Projetos II
 - `pesquisa.html` · projetos de pesquisa (BioLuz)
 - `adaptacoes.html` · materiais adaptados
-- `style.css` · cores e layout (índigo `#280f91`, fundo `#e5fbff`, ciano `#38d6ff`)
-- `img/` · imagens
+- `style.css` · cores e layout (marinho `#22295f`, fundo `#e5fbff`, vermelho `#ff0019`, azul `#00b6eb`, verde `#00be5c`, amarelo `#ffc600`; fontes Raleway e Poppins)
+- `img/` · imagens (`topo-pessoas.webp`: fotos do Freepik que vieram com o template; `img/icones/`: ícones do N.A.R.A. nas cores do template)
 - `CNAME` · domínio próprio (uma linha só, por exemplo `www.seudominio.com.br`)
 
 Os trechos a preencher estão marcados com `<!-- EDITAR -->` no HTML.
