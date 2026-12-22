@@ -19,3 +19,5 @@ Os trechos a preencher estão marcados com `<!-- EDITAR -->` no HTML.
 ## Como atualizar
 
 Edite os arquivos, faça commit e push na branch `main`. O GitHub Pages publica sozinho em 1 ou 2 minutos.
+
+Ao mudar `style.css`, troque também o código depois de `style.css?v=` em todas as páginas. Isso evita que o navegador misture a página nova com o estilo antigo guardado em cache.
