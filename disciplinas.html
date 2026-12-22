@@ -6,21 +6,26 @@
 <title>Disciplinas · N.A.R.A.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;1,400&family=Raleway:wght@800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topo interno">
   <div class="menu">
+    <a class="marca" href="index.html">
+      <img src="img/selo.png" alt="" width="64" height="64">
+      <span><strong>N.A.R.A.</strong><small>IF Baiano · Alagoinhas</small></span>
+    </a>
     <nav id="menu" aria-label="Menu principal">
       <a href="index.html">Início</a>
-      <a href="disciplinas.html">Disciplinas</a>
+      <a href="disciplinas.html" aria-current="page">Disciplinas</a>
       <a href="pesquisa.html">Pesquisa</a>
       <a href="adaptacoes.html">Adaptações</a>
     </nav>
   </div>
-  <div class="pilula">
+  <div class="container abertura">
     <h1>Disciplinas</h1>
+    <div class="faixa-cores" aria-hidden="true"></div>
     <p class="subtitulo">Materiais de aula e outras informações</p>
   </div>
 </header>
@@ -28,27 +33,36 @@
   <section>
     <div class="container lista">
       <!-- EDITAR: em cada disciplina, troque os href="#" pelos links dos materiais -->
-      <article id="sistemas-operacionais">
-        <h3>Sistemas Operacionais</h3>
-        <p>1º ano · Técnico Integrado em Informática</p>
-        <p><a href="#">Plano de curso</a> · <a href="#">Slides</a> · <a href="#">Listas de exercícios</a></p>
+      <article id="sistemas-operacionais" class="com-icone">
+        <div class="petala vermelho"><img src="img/icones/sistemas-operacionais-claro.svg" alt=""></div>
+        <div>
+          <h3>Sistemas Operacionais</h3>
+          <p>1º ano · Técnico Integrado em Informática</p>
+          <p><a href="#">Plano de curso</a> · <a href="#">Slides</a> · <a href="#">Listas de exercícios</a></p>
+        </div>
       </article>
-      <article id="programacao-1">
-        <h3>Programação I</h3>
-        <p>2º ano · Técnico Integrado em Informática</p>
-        <p><a href="#">Plano de curso</a> · <a href="#">Slides</a> · <a href="#">Listas de exercícios</a></p>
+      <article id="programacao-1" class="com-icone">
+        <div class="petala azul"><img src="img/icones/programacao.svg" alt=""></div>
+        <div>
+          <h3>Programação I</h3>
+          <p>2º ano · Técnico Integrado em Informática</p>
+          <p><a href="#">Plano de curso</a> · <a href="#">Slides</a> · <a href="#">Listas de exercícios</a></p>
+        </div>
       </article>
-      <article id="desenvolvimento-de-projetos-2">
-        <h3>Desenvolvimento de Projetos II</h3>
-        <p>3º ano · Técnico Integrado em Informática</p>
-        <p><a href="#">Plano de curso</a> · <a href="#">Cronograma</a> · <a href="#">Modelos de documentos</a></p>
+      <article id="desenvolvimento-de-projetos-2" class="com-icone">
+        <div class="petala verde"><img src="img/icones/projetos.svg" alt=""></div>
+        <div>
+          <h3>Desenvolvimento de Projetos II</h3>
+          <p>3º ano · Técnico Integrado em Informática</p>
+          <p><a href="#">Plano de curso</a> · <a href="#">Cronograma</a> · <a href="#">Modelos de documentos</a></p>
+        </div>
       </article>
     </div>
   </section>
 </main>
-<footer class="contato">
+<footer class="contato simples">
   <span id="rodape" class="sr-only">Rodapé</span>
-  <p class="rodape-fim" style="padding-top:1.5rem">N.A.R.A. · IF Baiano, campus Alagoinhas · <a href="acessibilidade.html">Acessibilidade</a> · <a href="index.html">Voltar ao início</a></p>
+  <p class="rodape-fim">N.A.R.A. · IF Baiano, campus Alagoinhas · <a href="acessibilidade.html">Acessibilidade</a> · <a href="index.html">Voltar ao início</a></p>
 </footer>
 <script src="a11y.js"></script>
 </body>
