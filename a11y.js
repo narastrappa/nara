@@ -64,6 +64,15 @@
       });
     }
 
+    // Submenu: fecha com Esc, com clique fora ou ao escolher um link
+    document.querySelectorAll('.submenu').forEach((menu) => {
+      const fechar = () => { menu.open = false; };
+      document.addEventListener('click', (e) => { if (!menu.contains(e.target) || e.target.closest('.submenu a')) fechar(); });
+      menu.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menu.open) { fechar(); menu.querySelector('summary').focus(); }
+      });
+    });
+
     // VLibras, tradutor oficial do Governo Federal para Libras
     const s = document.createElement('script');
     s.src = 'https://vlibras.gov.br/app/vlibras-plugin.js';
