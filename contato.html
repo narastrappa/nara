@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contato · N.A.R.A.</title>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icone-192.png">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;1,400&family=Raleway:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=aceb2d80">
+</head>
+<body>
+<header class="topo interno">
+  <div class="menu">
+    <a class="marca" href="index.html">
+      <img src="img/logo-nara.webp" alt="N.A.R.A., Núcleo de Aprendizagem em Robótica e Acessibilidade" width="1100" height="299">
+    </a>
+    <nav id="menu" aria-label="Menu principal">
+      <a href="index.html">Início</a>
+      <a href="disciplinas.html">Disciplinas</a>
+      <a href="pesquisa.html">Pesquisa</a>
+      <a href="adaptacoes.html">Adaptações</a>
+    </nav>
+  </div>
+  <div class="container abertura">
+    <h1>Contato</h1>
+    <div class="faixa-cores" aria-hidden="true"></div>
+    <p class="subtitulo">Mande sua dúvida ou sugestão para o núcleo</p>
+  </div>
+</header>
+<main id="conteudo">
+  <section>
+    <div class="container formulario">
+      <div id="enviado" class="aviso ok" role="status" tabindex="-1">
+        <h2>Mensagem enviada</h2>
+        <p>Agradecemos o contato. A resposta vai para o e-mail que você informou.</p>
+      </div>
+      <!-- EDITAR: o e-mail que recebe as mensagens está no action abaixo -->
+      <form id="form-contato" class="bloco" action="https://formsubmit.co/nara.doria@ifbaiano.edu.br" method="post">
+        <p>Os campos marcados com “obrigatório” precisam ser preenchidos.</p>
+        <div class="campo">
+          <label for="nome">Nome <span>(obrigatório)</span></label>
+          <input id="nome" name="Nome" type="text" autocomplete="name" maxlength="120" required>
+        </div>
+        <div class="dupla">
+          <div class="campo">
+            <label for="email">E-mail para resposta <span>(obrigatório)</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="160" required>
+          </div>
+          <div class="campo">
+            <label for="telefone">Telefone <span>(opcional)</span></label>
+            <input id="telefone" name="Telefone" type="tel" autocomplete="tel" maxlength="30">
+          </div>
+        </div>
+        <div class="campo">
+          <label for="assunto">Assunto <span>(obrigatório)</span></label>
+          <input id="assunto" name="Assunto" type="text" maxlength="150" required>
+        </div>
+        <div class="campo">
+          <label for="mensagem">Mensagem <span>(obrigatório)</span></label>
+          <textarea id="mensagem" name="Mensagem" rows="8" maxlength="5000" required></textarea>
+        </div>
+        <div class="sr-only" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
+        <input type="hidden" name="_subject" value="Mensagem pelo site do N.A.R.A.">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://narastrappa.github.io/nara/contato.html#enviado">
+        <p id="erro-envio" class="aviso erro" role="alert" hidden></p>
+        <button class="botao" type="submit">Enviar mensagem</button>
+        <p class="privacidade">Usamos seus dados só para responder ao contato. A mensagem é entregue pelo serviço FormSubmit, que guarda uma cópia por 30 dias.</p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="contato simples">
+  <span id="rodape" class="sr-only">Rodapé</span>
+  <p class="rodape-fim">N.A.R.A. · <a href="https://www.ifbaiano.edu.br/unidades/alagoinhas/">IF Baiano, campus Alagoinhas</a> · <a href="acessibilidade.html">Acessibilidade</a> · <a href="index.html">Voltar ao início</a></p>
+</footer>
+<script src="contato.js"></script>
+<script src="a11y.js"></script>
+</body>
+</html>
