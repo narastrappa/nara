@@ -1,0 +1,35 @@
+@page{size:A4;margin:17mm 17mm 19mm}
+*{box-sizing:border-box}
+body{margin:0;font:10.6pt/1.5 Inter,"DejaVu Sans",sans-serif;color:#14213d}
+h1,h2,h3,h4{line-height:1.25;break-after:avoid;margin:0}
+h1{font-size:20pt;color:#280f91;margin-bottom:4mm;border-bottom:2.5pt solid #19c3dd;padding-bottom:2.5mm}
+h2{font-size:14pt;color:#280f91;margin:7mm 0 2mm}
+h3{font-size:11.6pt;margin:5mm 0 1.5mm}
+p{margin:0 0 2.6mm}ul,ol{margin:0 0 3mm;padding-left:6mm}li{margin-bottom:1.1mm}
+p,li{orphans:3;widows:3}
+section{break-before:page}
+a{color:#280f91}
+.capa{break-before:auto;height:255mm;display:flex;flex-direction:column;background:#280f91;color:#fff;border-radius:5mm;padding:18mm 16mm}
+.capa .org{font-weight:600;font-size:11pt}.capa h1{color:#fff;border:0;font-size:34pt;line-height:1.1;margin:26mm 0 6mm}
+.capa .sub{font-size:14pt;max-width:130mm}.capa .fim{margin-top:auto;font-size:10.5pt}
+.capa img{width:100%;border-radius:3mm;margin-top:14mm}
+figure{margin:3mm 0 4mm;break-inside:avoid}figure img,figure svg{width:100%;display:block;border-radius:2.5mm}
+figure img{height:62mm;object-fit:contain;background:#eef4fb}
+.duas figure img{height:46mm}
+.capa img{height:78mm;object-fit:contain;background:#eef4fb}
+.menor figure img{height:44mm}
+.nova{break-before:page;margin-top:0}
+figcaption{font-size:9pt;color:#46536b;margin-top:1.5mm}
+svg text{font-family:Inter,"DejaVu Sans",sans-serif}
+table{border-collapse:collapse;width:calc(100% - 2px);margin:2mm 0 4mm;font-size:9.4pt;line-height:1.4}
+th,td{border:.7pt solid #9fb0c9;padding:1.8mm 2.4mm;text-align:left;vertical-align:top}
+th{background:#e4e9fb}tr{break-inside:avoid}thead{display:table-header-group}
+.cx{background:#e5fbff;border-left:1.6mm solid #19c3dd;padding:3mm 4mm;margin:3mm 0 4mm;break-inside:avoid}
+.cx.at{background:#fff4e5;border-color:#d9601a}
+.cx>:last-child{margin-bottom:0}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+pre{font:8.8pt/1.45 "DejaVu Sans Mono",monospace;background:#f3f6fb;border:.7pt solid #c3cfe0;border-radius:2mm;padding:3mm;margin:0 0 3mm;white-space:pre-wrap;break-inside:avoid}
+.toc{list-style:none;padding:0}.toc li{border-bottom:.6pt solid #c3cfe0;padding:2mm 0;margin:0}.toc a{text-decoration:none;font-weight:600}
+.junto{break-inside:avoid}.vazia td{height:11mm}
+.g{margin-bottom:3.5mm;break-inside:avoid}.g h4{font-size:10.4pt;margin-bottom:.8mm}.g p{margin-bottom:1mm;font-size:9.8pt}
+.compacta h1{margin-bottom:2mm}.compacta h2{margin:4mm 0 1.2mm;font-size:12.5pt}.compacta th,.compacta td{padding:1.2mm 2mm}
