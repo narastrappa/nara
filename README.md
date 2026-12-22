@@ -12,7 +12,7 @@ Site estático (HTML + CSS, sem build), publicado pelo GitHub Pages.
 - `adaptacoes.html` · materiais adaptados
 - `funcionamento.html` · funcionamento e regras do núcleo (menu Quem somos), com `funcionamento.js`
 - `style.css` · cores e layout (marinho `#22295f`, fundo `#e5fbff`, vermelho `#ff0019`, azul `#00b6eb`, verde `#00be5c`, amarelo `#ffc600`; fontes Raleway e Poppins)
-- `img/` · imagens (`topo-equipe-projetos.webp`: montagem do topo com fotos do Adobe Stock 339556128, 504809195, 730874361 e 493195776; `topo-pessoas.webp`: imagem anterior, do Freepik, fora de uso; `img/icones/`: ícones do N.A.R.A. nas cores do template)
+- `img/` · imagens (`topo-nucleo.webp`: montagem do topo com fotos do Adobe Stock 339556128, 244519510, 730874361 e 493195776; `topo-pessoas.webp`: imagem anterior, do Freepik, fora de uso; `img/icones/`: ícones do N.A.R.A. nas cores do template)
 - `CNAME` · domínio próprio (uma linha só, por exemplo `www.seudominio.com.br`)
 
 Os trechos a preencher estão marcados com `<!-- EDITAR -->` no HTML.
