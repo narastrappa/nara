@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;1,400&family=Raleway:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=198479b2">
+<link rel="stylesheet" href="style.css?v=e037bae8">
 </head>
 <body>
 
@@ -47,8 +47,8 @@
       <p class="subtitulo">Materiais de aula, projetos de pesquisa e recursos adaptados para que todos os estudantes possam aprender com autonomia.</p>
       <a class="botao" href="#conteudos">Ver conteúdos</a>
     </div>
-    <!-- EDITAR: para usar fotos do núcleo, troque img/topo-pessoas.webp por outra imagem quadrada -->
-    <div class="pessoas"><img src="img/topo-pessoas.webp" width="1050" height="1050" alt="Quatro pessoas sorrindo, com fones, mochila e livros, sobre formas coloridas em vermelho, azul, verde e amarelo" fetchpriority="high"></div>
+    <!-- EDITAR: para usar fotos do núcleo, troque img/topo-laboratorio.webp por outra imagem quadrada -->
+    <div class="pessoas"><img src="img/topo-laboratorio.webp" width="1050" height="1050" alt="Quatro mulheres em contexto de laboratório, sobre formas coloridas: uma de jaleco, luvas e óculos de proteção, com um tubo de ensaio; uma de macacão jeans e óculos de proteção; uma com prótese de mão robótica, segurando óculos de realidade virtual; e uma de óculos, com um tablet" fetchpriority="high"></div>
   </div>
 </header>
 
@@ -168,11 +168,13 @@
           <h3>Adnianny Simão</h3>
           <p class="papel">Fisioterapeuta</p>
           <p>Estudante de medicina na IDOMED-Estácio.</p>
+          <p class="lattes"><a href="https://lattes.cnpq.br/7939747490438488" aria-label="Currículo Lattes de Adnianny Simão">Currículo Lattes</a></p>
         </article>
         <article class="membro">
           <div class="avatar">SL</div>
           <h3>Ma. Shantala Lua</h3>
           <p class="papel">Professora na IDOMED-Estácio</p>
+          <p class="lattes"><a href="https://lattes.cnpq.br/2077362794938348" aria-label="Currículo Lattes de Ma. Shantala Lua">Currículo Lattes</a></p>
         </article>
         <article class="membro">
           <div class="avatar">MS</div>
@@ -187,10 +189,40 @@
 
   <section id="em-breve">
     <div class="container">
+      <h2 class="centro">Em breve</h2>
+      <!-- EDITAR: projetos que ainda vão começar -->
+      <div class="lista">
+        <article id="ifmovimento" class="com-icone">
+          <div class="petala vermelho"><img src="img/icones/ifmovimento.svg" alt=""></div>
+          <div>
+            <ul class="etiquetas"><li>Projeto em breve</li><li>Órteses e tecnologias assistivas</li></ul>
+            <h3>iFmovimento</h3>
+            <p>Criação e produção de órteses e outras tecnologias assistivas feitas sob medida. Cada peça começa por uma conversa com quem vai usar. Depois, a equipe mede, modela no computador, produz, testa e ajusta.</p>
+            <p>O nome fala do que o projeto quer apoiar: movimento, conforto e autonomia para estudar, trabalhar e brincar.</p>
+          </div>
+        </article>
+        <article id="ifliperama" class="com-icone">
+          <div class="petala azul"><img src="img/icones/ifliperama.svg" alt=""></div>
+          <div>
+            <ul class="etiquetas"><li>Projeto em breve</li><li>Jogos e reaproveitamento</li></ul>
+            <h3>iFliperama</h3>
+            <p>Aparelhos de TV box ganham uma nova função e viram um fliperama construído pelos estudantes, do gabinete aos controles. No caminho, eles aprendem eletrônica, sistemas operacionais e programação.</p>
+            <p>O desafio é fazer um fliperama em que mais gente possa jogar, inclusive quem usa só uma das mãos.</p>
+          </div>
+        </article>
+        <article id="ponto-a-ponto" class="com-icone">
+          <div class="petala amarelo"><img src="img/icones/ponto-a-ponto.svg" alt=""></div>
+          <div>
+            <ul class="etiquetas"><li>Projeto em breve</li><li>Braille e impressão 3D</li></ul>
+            <h3>Ponto a Ponto</h3>
+            <p>Uma placa para aprender braille pelo toque, modelada e impressa em 3D pelos estudantes. A equipe vai testar tamanhos, distâncias e texturas com pessoas que leem braille, até a leitura ficar confortável.</p>
+            <p>O nome vem dos seis pontos que formam cada letra e do jeito de aprender: um ponto de cada vez.</p>
+          </div>
+        </article>
+      </div>
       <div class="nov-grid">
         <div class="foto-petala verde"><img src="img/em-breve-programacao.jpg" width="900" height="900" loading="lazy" alt="Estudante de camiseta lilás programa uma placa eletrônica ligada a um notebook, em um laboratório"></div>
         <div class="novidades">
-          <h2>Em breve</h2>
           <!-- EDITAR: avisos, eventos, oficinas -->
           <h3>Oficina de robótica</h3>
           <p>Descrição curta da oficina, data e local.</p>
@@ -232,7 +264,7 @@
     </div>
     <div class="foto-petala vermelho"><img src="img/contato-inclusao.jpg" width="900" height="900" loading="lazy" alt="Estudante em cadeira de rodas usa um notebook, em mesa de estudos com colegas."></div>
   </div>
-  <p class="rodape-fim">N.A.R.A. · <a href="https://www.ifbaiano.edu.br/unidades/alagoinhas/">IF Baiano, campus Alagoinhas</a> · <a href="acessibilidade.html">Acessibilidade</a> · Fotos do topo e modelo visual: <a href="https://www.freepik.com">Freepik</a> · Fotos das seções Sobre, Em breve e Sugestões: <a href="https://stock.adobe.com">Adobe Stock</a></p>
+  <p class="rodape-fim">N.A.R.A. · <a href="https://www.ifbaiano.edu.br/unidades/alagoinhas/">IF Baiano, campus Alagoinhas</a> · <a href="acessibilidade.html">Acessibilidade</a> · Modelo visual: <a href="https://www.freepik.com">Freepik</a> · Fotos do topo e das seções Sobre, Em breve e Sugestões: <a href="https://stock.adobe.com">Adobe Stock</a></p>
 </footer>
 <script src="a11y.js"></script>
 </body>

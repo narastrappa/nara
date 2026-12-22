@@ -109,6 +109,7 @@ section{padding:5rem 0}
 .grupo-cnpq{text-align:center;margin:2.5rem 0 0}
 
 /* Novidades */
+.lista+.nov-grid{margin-top:3.5rem}
 .nov-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:4rem;align-items:center}
 .novidades h3{margin:0;padding-left:1.4rem;border-left:8px solid var(--cor)}
 .novidades p{margin:0 0 1.6rem;padding:.3rem 0 0 1.4rem;border-left:8px solid var(--cor)}
