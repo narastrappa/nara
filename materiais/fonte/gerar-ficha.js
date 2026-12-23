@@ -1,10 +1,11 @@
-// Gera as fichas de TA em PDF. Uso: node gerar-ficha.js [avaliacao|testes] (sem argumento, gera as duas; precisa do Playwright com Chromium)
+// Gera as fichas de TA em PDF. Uso: node gerar-ficha.js [avaliacao|testes|checklist] (sem argumento, gera todas; precisa do Playwright com Chromium)
 const { chromium } = require('playwright');
 const path = require('path'), { pathToFileURL } = require('url');
 
 const FICHAS = {
  avaliacao: ['ficha-avaliacao-ta.html', 'ficha-avaliacao-tecnologia-assistiva.pdf'],
- testes: ['ficha-testes-ta.html', 'ficha-testes-tecnologia-assistiva.pdf']
+ testes: ['ficha-testes-ta.html', 'ficha-testes-tecnologia-assistiva.pdf'],
+ checklist: ['checklist-testes-ta.html', 'checklist-testes-tecnologia-assistiva.pdf']
 };
 
 (async () => {
