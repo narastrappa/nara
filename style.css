@@ -318,3 +318,22 @@ section{padding:5rem 0}
 .alto-contraste .livro .palco{background:#000!important}
 .alto-contraste .convites li::before{background:#fff;color:#000}
 .convites-secao{padding-top:0}
+
+/* Links úteis */
+.livro .palco.icone{border-radius:100% 0 0 0;padding:4rem 2rem 2rem 4rem;min-height:380px}
+.livro .palco.icone img{width:min(240px,70%);box-shadow:none}
+.atalhos-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem}
+.atalho{background:var(--branco);text-decoration:none;display:flex;flex-direction:column;transition:transform .2s}
+.atalho:hover{transform:translateY(-4px)}
+.atalho .petala{width:112px}
+.atalho>div:last-child{padding:1.3rem 1.5rem 1.6rem;display:flex;flex-direction:column;flex:1}
+.atalho h3{font-size:1.35rem;margin:0 0 .4rem}
+.atalho p{margin:0 0 1rem;flex:1}
+.atalho .ir{font-weight:600}
+.atalho:hover .ir{text-decoration:underline}
+.faixa-branca .link-item{background:var(--ceu)}
+.link-item.largo{grid-column:1/-1}
+@media (max-width:900px){.atalhos-grade{grid-template-columns:repeat(2,minmax(0,1fr))}.livro .palco.icone{min-height:0}}
+@media (max-width:600px){.atalhos-grade{grid-template-columns:minmax(0,1fr)}}
+.alto-contraste .atalho{background:#000!important;border:2px solid #fff}
+.alto-contraste .livro .palco.icone img{filter:brightness(0) invert(1)}
