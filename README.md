@@ -10,7 +10,7 @@ Site estático (HTML + CSS, sem build), publicado pelo GitHub Pages.
 - `disciplinas.html` · Sistemas Operacionais, Programação I, Desenvolvimento de Projetos II
 - `pesquisa.html` · projetos de pesquisa (BioLuz)
 - `adaptacoes.html` · materiais adaptados
-- `materiais.html` · livros para baixar (PDFs em `materiais/`) e atalhos para disciplinas e adaptações
+- `materiais.html` · livros e tutoriais para baixar (PDFs em `materiais/`) e atalhos para disciplinas e adaptações
 - `links-uteis.html` · sites recomendados, com o CTA do IFRS em destaque
 - `funcionamento.html` · funcionamento e regras do núcleo (menu Quem somos), com `funcionamento.js`
 - `style.css` · cores e layout (marinho `#22295f`, fundo `#e5fbff`, vermelho `#ff0019`, azul `#00b6eb`, verde `#00be5c`, amarelo `#ffc600`; fontes Raleway e Poppins)

@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;1,400&family=Raleway:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=d02cbf1f">
+<link rel="stylesheet" href="style.css?v=e6c73388">
 </head>
 <body>
 <header class="topo interno">
@@ -38,7 +38,7 @@
   <div class="container abertura">
     <h1>Materiais</h1>
     <div class="faixa-cores" aria-hidden="true"></div>
-    <p class="subtitulo">Livros e materiais de aula para ler, baixar e usar</p>
+    <p class="subtitulo">Livros, tutoriais e materiais de aula para ler, baixar e usar</p>
   </div>
 </header>
 <main id="conteudo">
@@ -53,12 +53,27 @@
           <p>Por que criar coisas com as próprias mãos faz tão bem? O autor responde com histórias de gente comum que aprendeu a usar uma máquina, fez a primeira peça e não parou mais.</p>
           <p>O PDF traz o manifesto e o Capítulo 1 completo, traduzidos para o português.</p>
           <div class="botoes">
-            <a class="botao" href="materiais/manifesto-do-movimento-maker.pdf" download>Baixar o PDF</a>
+            <a class="botao" href="materiais/manifesto-do-movimento-maker.pdf" download aria-label="Baixar o PDF do Manifesto do Movimento Maker">Baixar o PDF</a>
             <a class="botao contorno" href="materiais/manifesto-do-movimento-maker.pdf">Ler agora</a>
           </div>
         </div>
       </article>
-      <!-- EDITAR: para incluir outro livro, copie um article class="livro" inteiro e troque a capa, os textos e os links -->
+      <article id="placas-braille" class="livro amarelo">
+        <div class="palco foto"><img src="img/placas-braille-3d.jpg" width="800" height="1067" loading="lazy" alt="Quatro placas brancas com texto em braille, impressas em 3D e já lixadas, sobre um fundo escuro"></div>
+        <div class="texto">
+          <ul class="etiquetas"><li>Tutorial</li><li>Braille e impressão 3D</li><li>PDF, 8 páginas</li></ul>
+          <h2>Placas em braille na impressora 3D</h2>
+          <p class="autor">CTA do IFRS</p>
+          <p>Passo a passo para criar placas que identificam salas e outros ambientes: digitar o texto, gerar o modelo 3D, imprimir, lixar e instalar na altura certa.</p>
+          <p>O modelo sai pronto de uma ferramenta gratuita que funciona no navegador. Antes de instalar, teste a placa com pessoas cegas que leem braille.</p>
+          <div class="botoes">
+            <a class="botao" href="materiais/tutorial-placas-braille-3d.pdf" download aria-label="Baixar o PDF do tutorial de placas em braille">Baixar o PDF</a>
+            <a class="botao contorno" href="https://cta-ifrs.github.io/Text2Braille3d/">Abrir a ferramenta</a>
+          </div>
+          <p class="credito">Material do <a href="https://cta.ifrs.edu.br/impressao-3d-de-placas-braille/">Centro Tecnológico de Acessibilidade do IFRS</a>, que publica a mídia do site sob a licença <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. O tutorial segue a NBR 9050 de 2015. Consulte a edição atual da norma antes de instalar.</p>
+        </div>
+      </article>
+      <!-- EDITAR: para incluir outro material, copie um article class="livro" inteiro e troque a capa, os textos e os links -->
     </div>
   </section>
 
