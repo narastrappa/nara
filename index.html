@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;1,400&family=Raleway:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=e037bae8">
+<link rel="stylesheet" href="style.css?v=5e8c875c">
 </head>
 <body>
 
@@ -24,7 +24,6 @@
       <img src="img/logo-nara.webp" alt="N.A.R.A., Núcleo de Aprendizagem em Robótica e Acessibilidade" width="1100" height="299">
     </a>
     <nav id="menu" aria-label="Menu principal">
-      <a href="#conteudos">Conteúdos</a>
       <details class="submenu">
         <summary>Quem somos</summary>
         <div>
@@ -35,7 +34,7 @@
       </details>
       <a href="#pesquisa">Pesquisa</a>
       <a href="#em-breve">Em breve</a>
-      <a href="#materiais">Materiais</a>
+      <a href="materiais.html">Materiais</a>
       <a href="#links">Links úteis</a>
       <a href="#contato">Contato</a>
     </nav>
@@ -46,7 +45,7 @@
       <h1><span class="c-vermelho">Núcleo</span> de <span class="c-azul">Aprendizagem</span> em <span class="c-verde">Robótica</span> e <span class="c-amarelo">Acessibilidade</span></h1>
       <div class="faixa-cores" aria-hidden="true"></div>
       <p class="subtitulo">Materiais de aula, projetos de pesquisa e recursos adaptados para que todos os estudantes possam aprender com autonomia.</p>
-      <a class="botao" href="#conteudos">Ver conteúdos</a>
+      <a class="botao" href="materiais.html">Ver materiais</a>
     </div>
     <!-- EDITAR: para usar fotos do núcleo, troque img/topo-nucleo.webp por outra imagem quadrada -->
     <div class="pessoas"><img src="img/topo-nucleo.webp" width="1050" height="1050" alt="Quatro pessoas desenvolvendo projetos, em fotos com moldura colorida: uma mulher negra retira uma peça de uma impressora 3D; uma mulher branca acompanha outra impressora 3D em funcionamento; uma mulher negra sorri ao programar um braço robótico; e um homem negro em cadeira de rodas sorri diante de um notebook" fetchpriority="high"></div>
@@ -54,38 +53,6 @@
 </header>
 
 <main id="conteudo">
-  <section id="conteudos">
-    <div class="container">
-      <h2 class="centro">Conteúdos</h2>
-      <div class="cards">
-        <article class="card vermelho">
-          <div class="img"><img src="img/disciplinas.jpg" alt=""></div>
-          <div class="corpo">
-            <h3>Disciplinas</h3>
-            <p>Materiais de aula e outras informações</p>
-            <a class="botao-link" href="disciplinas.html">Acesse aqui &raquo;</a>
-          </div>
-        </article>
-        <article class="card azul">
-          <div class="img"><img src="img/pesquisa.jpg" alt=""></div>
-          <div class="corpo">
-            <h3>Pesquisa</h3>
-            <p>Projetos de pesquisa em andamento</p>
-            <a class="botao-link" href="pesquisa.html">Acesse aqui &raquo;</a>
-          </div>
-        </article>
-        <article class="card verde">
-          <div class="img"><img src="img/adaptacoes.jpg" alt=""></div>
-          <div class="corpo">
-            <h3>Adaptações</h3>
-            <p>Materiais adaptados para estudantes com necessidades específicas</p>
-            <a class="botao-link" href="adaptacoes.html">Acesse aqui &raquo;</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <section id="sobre" class="sobre">
     <div class="container">
       <div class="duas-col">
@@ -248,17 +215,30 @@
 
   <section id="materiais">
     <div class="container">
-      <h2 class="centro">Materiais interessantes</h2>
-      <!-- EDITAR: para incluir outro material, copie um article inteiro e troque os textos e o link -->
-      <div class="lista">
-        <article id="manifesto-maker" class="com-icone">
-          <div class="petala azul"><img src="img/icones/projetos.svg" alt=""></div>
-          <div>
-            <ul class="etiquetas"><li>Livro</li><li>Cultura maker</li><li>Em inglês</li></ul>
-            <h3>The Maker Movement Manifesto</h3>
-            <p>Mark Hatch, McGraw-Hill Education, 2014. O autor dirigiu a TechShop, uma rede de oficinas abertas ao público, e conta por que criar objetos com as próprias mãos faz bem e aproxima as pessoas.</p>
-            <p>O manifesto se organiza em nove convites: fazer, compartilhar, doar, aprender, equipar-se, brincar, participar, apoiar e mudar. É uma boa leitura para quem vai começar um projeto no núcleo.</p>
-            <p><a class="botao-link" href="https://www.mheducation.com/highered/mhp/product/maker-movement-manifesto-rules-innovation-new-world-crafters-hackers-tinkerers.html" aria-label="Ver The Maker Movement Manifesto no site da editora, em inglês">Ver no site da editora &raquo;</a></p>
+      <h2 class="centro">Materiais</h2>
+      <div class="cards">
+        <article class="card amarelo">
+          <div class="img"><img src="img/materiais-livro.jpg" alt=""></div>
+          <div class="corpo">
+            <h3>Livro maker</h3>
+            <p>Manifesto do Movimento Maker, em português, para baixar</p>
+            <a class="botao-link" href="materiais.html">Acesse aqui &raquo;</a>
+          </div>
+        </article>
+        <article class="card vermelho">
+          <div class="img"><img src="img/disciplinas.jpg" alt=""></div>
+          <div class="corpo">
+            <h3>Disciplinas</h3>
+            <p>Materiais de aula e outras informações</p>
+            <a class="botao-link" href="disciplinas.html">Acesse aqui &raquo;</a>
+          </div>
+        </article>
+        <article class="card verde">
+          <div class="img"><img src="img/adaptacoes.jpg" alt=""></div>
+          <div class="corpo">
+            <h3>Adaptações</h3>
+            <p>Materiais adaptados para estudantes com necessidades específicas</p>
+            <a class="botao-link" href="adaptacoes.html">Acesse aqui &raquo;</a>
           </div>
         </article>
       </div>
