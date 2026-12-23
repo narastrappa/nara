@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Checklist para avaliação de recursos de Tecnologia Assistiva</title>
+<style>
+@font-face{font-family:Montserrat;font-weight:400;src:url(montserrat-latin-400-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:500;src:url(montserrat-latin-500-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:600;src:url(montserrat-latin-600-normal.woff2)}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font:400 9.5pt/1.35 Montserrat,Arial,sans-serif;color:#000}
+.folha{width:210mm;height:297mm;padding:9mm 16mm 8mm;display:flex;flex-direction:column}
+.logos{display:flex;justify-content:center;align-items:center;gap:16mm;height:16mm;margin-bottom:4mm}
+.logos img{height:14.5mm}
+h1{font-size:14pt;font-weight:600;text-align:center;margin:0 0 3mm}
+h2{font-size:9.5pt;font-weight:500;margin:3.5mm 0 0}
+.campo{display:flex;align-items:flex-end;flex:1;margin:0;height:6.6mm}
+.campo::after{content:"";flex:1;border-bottom:.6pt solid #000;margin:0 0 .9mm 1.5mm}
+.dupla{display:flex;gap:6mm}
+.data{margin:0;height:6.6mm;display:flex;align-items:flex-end}
+.dica{font-size:7.5pt;color:#b00020;margin:0}
+.usuario{padding-left:8mm}
+.escala{border:.9pt solid #000;padding:2mm 3mm;margin:4mm 0 2.5mm;font-weight:600}
+.escala p{margin:0}
+.escala .opcoes{display:flex;justify-content:space-between;font-size:7.8pt;margin-top:1mm}
+ol{flex:1;margin:0;padding-left:9mm;display:flex;flex-direction:column;justify-content:space-between}
+li{padding-left:1mm}
+li:last-child{height:24mm}
+.fim{white-space:nowrap}
+.nota{display:inline-block;width:12mm;border-bottom:.6pt solid #000}
+.credito{font-size:7.5pt;color:#444;margin:2mm 0 0;text-align:center}
+</style>
+</head>
+<body>
+<div class="folha">
+  <div class="logos">
+    <img class="nara" src="../../img/logo-nara-escura.png" alt="N.A.R.A., Núcleo de Aprendizagem em Robótica e Acessibilidade">
+    <img class="if" src="../../img/marca-ifbaiano-alagoinhas-horizontal.svg" alt="Instituto Federal Baiano, Campus Alagoinhas">
+  </div>
+  <h1>Checklist para avaliação de recursos de Tecnologia Assistiva</h1>
+  <div>
+    <p class="campo">Recurso que está sendo avaliado:</p>
+    <p class="campo">Breve descrição do recurso:</p>
+  </div>
+  <h2>Informações relevantes sobre o usuário que está realizando o teste:</h2>
+  <div class="usuario">
+    <div class="dupla"><p class="campo">NOME:</p><p class="data">Data Nasc.: ____ / ____ / ______</p></div>
+    <p class="dica">(iniciais se não quiser se identificar)</p>
+    <p class="campo">Deficiência e/ou necessidade específica:</p>
+    <p class="dica">(descrever a dificuldade do estudante)</p>
+    <p class="campo">Contatos:</p>
+    <p class="dica">(caso queira receber informações sobre novos recursos para testar)</p>
+    <p class="campo">Nome de professor do AEE responsável:</p>
+  </div>
+  <div class="escala">
+    <p>Escolha uma das opções a seguir como resposta para as questões abaixo:</p>
+    <p class="opcoes"><span>1 = discordo fortemente</span> <span>2 = discordo</span> <span>3 = não concordo nem discordo</span> <span>4 = concordo</span> <span>5 = concordo fortemente</span></p>
+  </div>
+  <ol>
+    <li>Tive facilidade em compreender como o <span class="fim">dispositivo funciona: <span class="nota"></span></span><p class="campo">Comentário (opcional):</p></li>
+    <li>Consegui utilizar o <span class="fim">dispositivo facilmente: <span class="nota"></span></span><p class="campo">Comentário (opcional):</p></li>
+    <li>A forma de funcionamento do produto é efetiva para realizar a tarefa a qual ele <span class="fim">se propõe: <span class="nota"></span></span><p class="campo">Comentário (opcional):</p></li>
+    <li>Comparado a outros recursos com o mesmo propósito, a funcionalidade deste produto <span class="fim">é melhor: <span class="nota"></span></span><p class="campo">Comentário (opcional):</p></li>
+    <li>A utilização do produto <span class="fim">é confortável: <span class="nota"></span></span><p class="campo">Comentário (opcional):</p></li>
+    <li>A utilização do produto <span class="fim">é segura: <span class="nota"></span></span><p class="campo">Comentário (opcional):</p></li>
+    <li>Em termos estéticos, eu gostei do visual <span class="fim">do produto: <span class="nota"></span></span><p class="campo">Comentário (opcional):</p></li>
+    <li>Sendo uma tecnologia assistiva, o produto não chama muita atenção (mais do que <span class="fim">o necessário): <span class="nota"></span></span><p class="campo">Comentário (opcional):</p></li>
+    <li>Eu utilizaria este produto no meu dia <span class="fim">a dia: <span class="nota"></span></span><p class="campo">Comentário (opcional):</p></li>
+    <li>Outros comentários sobre o produto:</li>
+  </ol>
+  <p class="credito">Adaptado do checklist do Centro Tecnológico de Acessibilidade (CTA) do IFRS.</p>
+</div>
+</body>
+</html>
