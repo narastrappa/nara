@@ -27,7 +27,10 @@ section{padding:5rem 0}
 .topo,.sobre,.contato{background:var(--marinho);color:var(--branco);position:relative;overflow:hidden;isolation:isolate}
 .topo::before,.sobre::before,.contato::before{content:"";position:absolute;z-index:-1;left:-190px;bottom:-250px;width:520px;aspect-ratio:1;border-radius:50%;border:125px solid var(--anel)}
 .menu{display:flex;justify-content:space-between;align-items:center;gap:1rem 2rem;flex-wrap:wrap;width:min(1200px,90%);margin-inline:auto;padding:1.6rem 0}
-.marca{display:block;width:min(400px,100%)}
+.menu{min-height:176px;padding-left:max(0px,calc(2vw + 100px + 1.5rem - max(5vw,(100vw - 1200px)/2)))}
+.marca-if{position:absolute;left:2vw;top:.9rem;width:100px}
+.marca-if img{display:block;width:100%;height:auto}
+.marca{display:block;width:clamp(300px,27vw,400px)}
 .marca img{display:block;width:100%;height:auto}
 .menu nav{display:flex;flex-wrap:wrap;gap:.2rem .3rem;font-weight:500}
 .menu nav a{text-decoration:none;padding:.55rem .8rem;border-radius:999px}
@@ -162,7 +165,10 @@ section{padding:5rem 0}
 
 @media (max-width:900px){
   section{padding:3.5rem 0}
-  .menu{padding:1.2rem 0}
+  .menu{min-height:0;padding:1.2rem 0}
+  .marca-if{position:static;width:76px}
+  .marca{flex:1 1 0;max-width:360px;margin-right:auto}
+  .menu nav{flex-basis:100%}
   .menu nav{margin-inline:-.8rem}
   .heroi,.duas-col,.duas-col.inverso,.nov-grid,.projeto-destaque,.contato .faixa{grid-template-columns:minmax(0,1fr);gap:2.5rem}
   .heroi{padding:1rem 0 3rem}
