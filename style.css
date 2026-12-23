@@ -337,3 +337,11 @@ section{padding:5rem 0}
 @media (max-width:600px){.atalhos-grade{grid-template-columns:minmax(0,1fr)}}
 .alto-contraste .atalho{background:#000!important;border:2px solid #fff}
 .alto-contraste .livro .palco.icone img{filter:brightness(0) invert(1)}
+
+/* Materiais com foto */
+.livro+.livro{margin-top:2rem}
+.livro .palco.foto{border-radius:100% 0 0 0/60% 0 0 0;padding:14px 0 0 14px;overflow:hidden;place-items:stretch;position:relative;min-height:420px}
+.livro .palco.foto img{position:absolute;inset:14px 0 0 14px;width:calc(100% - 14px);height:calc(100% - 14px);object-fit:cover;border-radius:100% 0 0 0/60% 0 0 0;box-shadow:none}
+.livro .credito{font-size:.9rem;margin:1.5rem 0 0}
+@media (max-width:600px){.livro .palco.foto{min-height:320px}}
+.alto-contraste .livro .palco.foto{background:#fff!important}
