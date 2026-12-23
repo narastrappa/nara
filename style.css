@@ -345,3 +345,11 @@ section{padding:5rem 0}
 .livro .credito{font-size:.9rem;margin:1.5rem 0 0}
 @media (max-width:600px){.livro .palco.foto{min-height:320px}}
 .alto-contraste .livro .palco.foto{background:#fff!important}
+
+/* Materiais: norma */
+.livro .palco.norma{border-radius:100% 0 0 0/80% 0 0 0;padding:4rem 2rem 2rem 4rem;min-height:320px}
+.livro .palco.norma p{margin:0;font:800 clamp(3.2rem,7vw,6rem)/1 var(--titulo);font-variant-numeric:lining-nums;overflow-wrap:normal}
+.grupos summary{cursor:pointer;font-weight:600;padding:.4rem 0}
+.grupos ul{list-style:none;margin:.6rem 0 0;padding:0;columns:2;column-gap:2rem}
+.grupos li{break-inside:avoid;display:grid;grid-template-columns:2.4rem minmax(0,1fr);padding:.3rem 0}
+@media (max-width:600px){.grupos ul{columns:1}.livro .palco.norma{min-height:260px}}
